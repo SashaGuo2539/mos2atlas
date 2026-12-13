@@ -1,0 +1,387 @@
+{
+ "updated": "13 Dec 2026 (rounds 10 to 13: your 31 PDFs and 4 more open 2023 to 2026 papers added)",
+ "rows": [
+  {
+   "n": 1,
+   "name": "Strain",
+   "desc": "Tensile or compressive strain, bubbles, wrinkles, pillars"
+  },
+  {
+   "n": 2,
+   "name": "Single atoms and dopants",
+   "desc": "Substitutional dopants, adatoms, single-atom chains"
+  },
+  {
+   "n": 3,
+   "name": "Point and line defects",
+   "desc": "S vacancies, antisites, ion-beam defects; line defects: mirror twin boundaries, grain boundaries, metal atom chains"
+  },
+  {
+   "n": 4,
+   "name": "1T / 1T′ phase",
+   "desc": "Metallic phases made by Li intercalation, plasma or e-beam"
+  },
+  {
+   "n": 5,
+   "name": "Others",
+   "desc": "Molecules, gases, biomolecules, oxygen, support, gate, contacts, dielectric layers"
+  }
+ ],
+ "columns": [
+  {
+   "key": "conductivity",
+   "name": "Conductivity",
+   "desc": "Transport, mobility, carrier density, sheet resistance, FET"
+  },
+  {
+   "key": "catalysis",
+   "name": "Catalytic activity",
+   "desc": "HER and other reactions; H binding counts here"
+  },
+  {
+   "key": "adsorption",
+   "name": "Adsorption",
+   "desc": "Binding or uptake of molecules, gases or ions (not H for HER)"
+  }
+ ],
+ "cells": {
+  "1-conductivity": {
+   "status": "conflict",
+   "text": "Tensile strain raises mobility or conductance in all 7 papers. The size does not agree: ×1.85 at 0.7% (Datye 2022) but ~600× at 0.15% (Yang 2025). The largest gains are on gold, where doping is not separated. Local probes now too: bubbles change the local carrier density (Di Giorgio 2024, EFM), and tip pressure tunes the Schottky barrier (Quereda 2017)."
+  },
+  "1-catalysis": {
+   "status": "covered",
+   "text": "Tensile strain lowers the HER overpotential: η10 282 to 107 mV (Nadarajan 2024, single flake). Strain alone helps little but adds to vacancies (Li H. 2016). Crumpling lowers the Tafel slope (Li G. 2020, trend only). Bubbles on hBN, with edges covered: large bubbles give 130 vs 48 mA/cm² for flattened MoS₂ at −0.4 V, Tafel 201 to 97 mV/dec (Xiong 2024). The strain there is calculated.",
+   "hers": "Local strain at nanobubbles, JACS 2024"
+  },
+  "1-adsorption": {
+   "status": "empty",
+   "text": "Still empty. One sensor paper raises the NO₂ signal ×4–5 under strain, but through the contact barrier (Guo 2019). Binding under strain is calculated only (Kou 2014). The five new strain papers measure transport only."
+  },
+  "2-conductivity": {
+   "status": "covered",
+   "text": "Now measured for single dopants. 0.1% Re raises current ×8 and mobility 4.1 to 8.8 cm²/Vs (Torsi 2023); Nb turns n-type into p-type (Wang 2023); Sm moves the threshold −12 to 0 V (Li S. 2021). Pt single atoms: still only a threshold shift (Pan 2022). Co dopants lower the electron density 2.9 to 2.1×10¹² cm⁻² (Duan 2019). Potassium on 3-layer MoS₂ gives degenerate n-doping, ~10¹³ cm⁻², and ohmic contacts (Fang 2013)."
+  },
+  "2-catalysis": {
+   "status": "conflict",
+   "text": "Pt, Ru, Co, V and Mo atoms all lower η10 in 6 papers. But vacancies, strain or the support change too, so the dopant alone is rarely isolated. Calculation calls the doped basal plane a poor catalyst."
+  },
+  "2-adsorption": {
+   "status": "thin",
+   "text": "Nb raises the NO₂ response ×8 (Ramaraj 2022, bulk film), though its own calculation shows weaker binding. Carbon gathers at Re sites (Lin 2014, local, qualitative)."
+  },
+  "3-conductivity": {
+   "status": "conflict",
+   "text": "Point defects mostly lower transport: 25 to 8 cm²/Vs at 1% vacancies (Bertolazzi 2017); conductivity ~100× lower after H₂ plasma (Lee J.-Y. 2021). But vacancy-rich flakes from low growth pressure carry more electrons and higher mobility, 1.3 to over 8 cm²/Vs (Abidi 2023). Line defects can add conduction: a mirror twin boundary along the channel raises conductance 25–60% (van der Zande 2013), and Pt atom chains are metallic lines (Guo 2022, Shasha's). Grain boundaries across the channel cut mobility below 16 vs ~44 cm²/Vs (Ly 2016)."
+  },
+  "3-catalysis": {
+   "status": "conflict",
+   "text": "Defects raise HER in all 9 papers: growth, electrochemical, anneal and ion-beam defects all work, e.g. ×4.4 current at ~15% vacancies (Tsai 2017). Whether plasma-made vacancies are active is still a conflict. Line defects too: a film dense in grain boundaries beats a single edge and the basal plane in micro-cells, Tafel 54 mV/dec (He Y. 2020). Vacancy-rich flakes give ~5× local SECCM current (Abidi 2023). Clustered vacancies from H₂ anneal lower the Tafel slope 120 to 60 mV/dec (Garcia-Esparza 2022, edges exposed). A local probe can make defects that raise HER current ~20× on one spot (Kumatani 2024)."
+  },
+  "3-adsorption": {
+   "status": "covered",
+   "text": "Best covered cell. Thiols, O₂, aryl groups, cysteine and ALD precursors bind more where vacancies are (10 papers). Thiols anchor only at vacancies (Simon 2024, STM). Most papers read binding indirectly, by PL, XPS or sensor current."
+  },
+  "4-conductivity": {
+   "status": "conflict",
+   "text": "Is 1T a metal? Still open: hopping (Papadopoulos 2017) against 108 Ω/sq, metallic (Sharma 2018). 1T contacts cut Rc 1.1 to 0.2 kΩ·µm (Kappera 2014). A 1T′ monolayer film has lower sheet resistance, trend only (Zhang H. 2021). No clean R(T) on a pure 1T monolayer yet. A pure 1T′ monolayer is now measured: no gating, ~0.49 Ω·cm, ~2× more conductive along the Mo chains (Liu L. 2018). Ar plasma 1T domains lift the off-current ~1000× (Zhu 2017)."
+  },
+  "4-catalysis": {
+   "status": "conflict",
+   "text": "1T is active over its whole area (Sun 2019, local SECM); 1T′ raises photocatalytic H₂ ×4 (Chou 2015); edge-masked flakes are active (Voiry 2016). Calculation puts the sites at 2H–1T boundaries instead (Zhu 2019). On one flake, 1T beats 2H and a 1T–2H mix is best: η 445, 345, 226 mV (Liu B. 2025). In a microcell on one sheet, the 1T′ window starts at 65 mV against 200 mV after laser conversion to 2H (Yu 2018). Porous 1T beats porous 2H, 153 vs 218 mV (Yin 2016, edges not separated)."
+  },
+  "4-adsorption": {
+   "status": "covered",
+   "text": "1T binds far more: 20–29 at% covalent groups, none on 2H (Voiry 2015); methyl on up to ~70% of S (Yan 2019); aryl ~10–20% (Knirsch 2015). Ag⁺ uptake is mostly redox (Wang 2018). All bulk."
+  },
+  "5-conductivity": {
+   "status": "conflict",
+   "text": "Molecules on the surface set the doping. Donors raise n up to 1.1×10¹⁴ cm⁻² (Reed-Lingenfelter 2022); acceptors move the threshold up to +100 V (Zhang S. 2019). O₂ cuts on-current ~10× (Urban 2019). Anionic peptides p-dope (Hayamizu 2016). One protein raises current in one paper and lowers it in another. Supports matter: HfO₂ raises mobility to 148 cm²/Vs (Yu 2016); gold dopes the sheet, but the sign disagrees (see conflicts). Molecules under the sheet matter too: SAM end groups change conductivity ~1000×, −OH to −SH (Najmaei 2014). Hg²⁺ p-dopes few-layer MoS₂ down to 1 pM (Urbanos 2021)."
+  },
+  "5-catalysis": {
+   "status": "covered",
+   "text": "Gate, support, boundaries, contacts and oxygen all change HER. A back gate lowers η10 294 to 176 mV (Wang 2019). Low contact resistance makes the 2H basal plane match 1T (Voiry 2016). Air-oxidised flakes are more active (Peto 2018). A WTe₂ or high-k support lowers on-chip overpotential −255 to −135 mV (Zhou Y. 2019). How electrons reach the basal plane matters: MoS₂ on graphene reaches 10 mA/cm² at −110 mV, while an Au side contact gives no HER at low bias (Zhou 2018). A surfactant, SDS, speeds HER at vacancies (Liu X. 2021)."
+  },
+  "5-adsorption": {
+   "status": "covered",
+   "text": "More papers now. Proteins and DNA adsorb and change PL or SHG (Xia 2022; Catalán-Gómez 2020). A thiol layer lets Zn²⁺ bind (Arcidiacono 2024). The substrate decides whether an acceptor really dopes MoS₂ (Park S. 2019). Binding under a gate is still calculated only. hBN under MoS₂ lets a sensor detect NOx down to 6 ppb (Ali 2020)."
+  }
+ },
+ "conflicts": [
+  {
+   "id": "strain-size",
+   "cell": "1-conductivity",
+   "title": "How much does strain raise mobility?",
+   "new": true,
+   "a": "×1.85 at 0.7% uniaxial strain, 8 devices, reversible (Datye 2022, Fig. 3c); 8–60 to 50–180 cm²/Vs at ~0.9% (Liu 2024).",
+   "b": "~60× on patterned substrates (Kayal 2023, Fig. 5c) and ~600× at ~0.15% on gold nanopillars (Yang 2025, Fig. 5e). Tensile strain from a piezo film cut mobility slightly in a 3-layer flake while current rose 37× (Varghese 2024).",
+   "kind": "Measurement against measurement",
+   "why": "The large gains start from very low mobility (0.2–0.5 cm²/Vs) and sit on gold, so doping and contact changes are not separated from strain. One device per condition in Kayal 2023. Varghese 2024 is 3 layers on a piezo stack, so the sign of the mobility change is not settled either."
+  },
+  {
+   "id": "1t-metal",
+   "cell": "4-conductivity",
+   "title": "Is 1T MoS₂ a metal?",
+   "a": "Li-converted 1T/1T′ hops between patches; resistance rises 36× from 275 to 90 K (Papadopoulos 2017, Fig. 2). Li-treated 3–7 layer flakes fit 2D hopping, 57 to 0.3 MΩ from 100 to 300 K (Kim J.S. 2016).",
+   "b": "Plasma-made 1T is metallic, 108 Ω/sq, almost flat with temperature (Sharma 2018, Fig. 4e). A pure 1T′ monolayer shows no gating, ~0.49 Ω·cm, and conducts ~2× better along the Mo chains (Liu L. 2018).",
+   "kind": "Measurement against measurement",
+   "why": "Incomplete conversion leaves 2H between 1T patches; the plasma sample is ~8 nm thick. Losing the gate response is no proof: heavily doped 2H does the same (Kiriya 2014), and a 2H monolayer turns metallic at ~10¹³ cm⁻² (Radisavljevic 2013). Katagiri 2016 adds only a symmetric I–V, without R(T).",
+   "new": false
+  },
+  {
+   "id": "1t-sites",
+   "cell": "4-catalysis",
+   "title": "Where on 1T does HER happen?",
+   "a": "Over the whole 1T area (Sun 2019, SECM, Fig. 3C,D). Supported by edge-masked 1T flakes (Voiry 2016) and by 1T HER that edge oxidation does not change (Voiry 2013).",
+   "b": "Pure 1T binds H far too strongly, ΔG_H −6.97 eV; 2H–1T boundaries are the sites (Zhu 2019, Fig. 3).",
+   "kind": "Measurement against calculation",
+   "why": "SECM resolves ~20 nm, while Zhu's 1T/2H mosaic is a few nm. 1T and 1T′ also differ (Chou 2015 calculates 0.13–0.25 eV for 1T′).",
+   "new": false
+  },
+  {
+   "id": "dopant-her",
+   "cell": "2-catalysis",
+   "title": "Does a dopant activate the basal plane for HER?",
+   "a": "Pt, Ru, Co, V and Mo atoms lower η10 (6 papers, measured). New: Pt single atoms, gate-tunable (Pan 2022); V on graphite and Cu (Agyapong-Fordjour 2021).",
+   "b": "The doped basal plane is a poor catalyst, barriers ≥ 0.7 eV (Hanslin, preprint, calculated).",
+   "kind": "Measurement against calculation",
+   "why": "The measured papers also add vacancies, strain or a support effect, so the dopant alone is rarely isolated. In Pan 2022 the flake edges may sit inside the window.",
+   "new": false
+  },
+  {
+   "id": "plasma-vac",
+   "cell": "3-catalysis",
+   "title": "Are plasma-made S vacancies active?",
+   "a": "Yes: ~12.5% Ar-plasma vacancies reach −250 mV at 10 mA/cm² (Li H. 2016, Fig. 4a,b).",
+   "b": "No: plasma vacancies are inactive, growth-made ones are active (Li G. 2016, Figs. S17–S19, not seen).",
+   "kind": "Measurement against measurement",
+   "why": "Shasha's check (13 Dec): plasma power, gas and electrode contact may differ. Both used Ar; Li H. sees no Mo vacancies; Li G.'s settings are in its SI. Supports differ: Au against glassy carbon. New: ion-beam defects are active, but as amorphous S₂²⁻ (Florindo 2023); air fills vacancies with O over months (Peto 2018), a possible hidden difference.",
+   "new": false
+  },
+  {
+   "id": "nb-no2",
+   "cell": "2-adsorption",
+   "title": "Does Nb help NO₂ bind?",
+   "a": "Nb raises the NO₂ response ×8 (Ramaraj 2022, Fig. 6a, measured).",
+   "b": "Substitutional Nb binds NO₂ slightly weaker than pristine, −0.658 vs −0.681 eV (same paper, calculated).",
+   "kind": "Measurement against calculation",
+   "why": "The sensor reads resistance, not binding.",
+   "new": false
+  },
+  {
+   "id": "vac-mobility",
+   "cell": "3-conductivity",
+   "title": "Do S vacancies lower or raise mobility?",
+   "new": false,
+   "a": "More vacancies, lower mobility: μ falls steeply with vacancy density (Bertolazzi 2017, Fig. 2); conductivity ~100× lower after H₂ plasma (Lee J.-Y. 2021); thiol repair raises it (Yu 2014).",
+   "b": "Vacancy-rich flakes carry more electrons and higher mobility, 1.3 to over 8 cm²/Vs (Abidi 2023, preprint). Calculation finds vacancies barely change mobility, antisites do (Hong 2015).",
+   "kind": "Measurement against measurement",
+   "why": "Abidi compares vacancies with oxygen-filled sites, and Hong compares two growth methods, so more than the vacancy changes. Dose matters too: few vacancies may dope, many scatter."
+  },
+  {
+   "id": "protein-sign",
+   "cell": "5-conductivity",
+   "title": "Does a protein on MoS₂ raise or lower its conductance?",
+   "new": false,
+   "a": "On-state conductance falls ~70% after the His-tagged μ-opioid receptor binds through Ni²⁺ on the surface (Naylor 2016, Fig. 5a).",
+   "b": "Drain current rises ~8× with the same receptor and the same Ni²⁺ chemistry (De-Eknamkul 2020, Fig. 4a).",
+   "kind": "Measurement against measurement",
+   "why": "Same protein, same binding, opposite sign. The authors suggest flake quality and starting doping decide. Charge matters too: an anionic peptide p-dopes MoS₂, a positive one does nothing (Hayamizu 2016)."
+  },
+  {
+   "id": "gold-doping",
+   "cell": "5-conductivity",
+   "title": "Does a gold support n-dope or p-dope monolayer MoS₂?",
+   "new": false,
+   "a": "n-doping of about 2.6×10¹³ cm⁻² on Au (Velický 2020, Raman).",
+   "b": "p-type on Au, n-type after transfer to Al₂O₃ (Panasci 2021, Raman).",
+   "kind": "Measurement against measurement",
+   "why": "Both read doping from Raman, where strain and doping mix. Gold roughness, air exposure and how close the sheet sits change the coupling (Velický 2020)."
+  },
+  {
+   "id": "gb-conduction",
+   "cell": "3-conductivity",
+   "title": "Do line defects help or hurt conduction?",
+   "new": true,
+   "a": "A mirror twin boundary carries 1D metallic current (Deng B. 2025), and Shasha’s metal atom chains raise conductivity.",
+   "b": "A grain boundary across a channel leaves dark current about the same and slows photoresponse (Krishnan 2024, one device each).",
+   "kind": "Measurement against measurement",
+   "why": "Different line defects: a straight mirror twin boundary is metallic, a tilt grain boundary is not. The single-device study cannot rule out device-to-device spread."
+  }
+ ],
+ "gaps": [
+  {
+   "cell": "1-adsorption",
+   "title": "Strain → adsorption",
+   "text": "The clearest empty cell. Both neighbours are full: strain raises mobility (7 papers) and HER (4 papers + Shasha's). For binding, 14 searches found one indirect sensor paper (Guo 2019). Calculation predicts strain tunes NH₃, NO and NO₂ binding (Kou 2014). A second search round found only calculations. One weak hint: water on a stored monolayer comes with about 0.4% tensile strain (Song Y. 2022), but strain there is a result of adsorption, not a cause. Ren 2022 (your PDF) links an hBN cap, and the strain that comes with it, to faster oxidation, but strain changes along with other things there, so the cell stays open."
+  },
+  {
+   "cell": "4-conductivity",
+   "title": "Pure 1T monolayer, measured on its own",
+   "text": "Now filled for 1T′: a pure 1T′ monolayer shows no gating and anisotropic conduction (Liu L. 2018). Still missing: R(T) down to low temperature on a pure 1T or 1T′ monolayer, to settle metal against hopping. The 2020–2026 search found almost no open papers on monolayer 1T; three paywalled ones are on Coming next."
+  },
+  {
+   "cell": "5-adsorption",
+   "title": "Gate → adsorption",
+   "text": "A back gate changes HER on the same flake (Wang 2019; Pan 2022). Gas binding under a gate is calculated only (Yue 2013). No experiment found. A second search round found none either."
+  },
+  {
+   "cell": "2-conductivity",
+   "title": "Single atoms → conductivity",
+   "text": "Dopants are measured (Re, Nb, Sm, Fe, V). Single atoms now have one number: Au single-atom complexes move the threshold from −4.4 to −0.42 V with mobility unchanged (Liu H. 2020). Pt single atoms still give no number (Pan 2022)."
+  }
+ ],
+ "links": [
+  {
+   "text": "Thiol binding at S vacancies → mobility recovers ×5.7 (1.4 to 8.0 cm²/Vs at ~3% V_S)",
+   "papers": "Bertolazzi 2017",
+   "label": "Measured; binding site assumed"
+  },
+  {
+   "text": "Thiol repair of vacancies → mobility ×22 at 10 K, metal–insulator transition",
+   "papers": "Yu 2014",
+   "label": "Measured; repair path calculated"
+  },
+  {
+   "text": "Adsorbed donor molecules → 0.6–1.3 electrons each, n up to 5.8×10¹³ cm⁻²",
+   "papers": "Yarali 2020; Ogura 2021; Kiriya 2014",
+   "label": "Measured"
+  },
+  {
+   "text": "H₂ adsorption → charge transfer, ~25× smaller once vacancies are capped",
+   "papers": "Rezende 2019",
+   "label": "Measured"
+  },
+  {
+   "text": "HER under a gate tracks in-situ conductance for bare MoS₂, not for Pt single atoms",
+   "papers": "Pan 2022",
+   "label": "Correlated; cause assumed"
+  },
+  {
+   "text": "Conductivity is not the cause of the gate effect on HER: in-plane loss < 11 mV",
+   "papers": "Wang 2019",
+   "label": "Measured"
+  },
+  {
+   "text": "Gas adsorption → resistance change, read as the sensor signal",
+   "papers": "Guo 2019; Ramaraj 2022; Seo 2020; Cho 2015",
+   "label": "Measured signal; binding assumed"
+  }
+ ],
+ "assumptions": [
+  {
+   "title": "H binding energy (ΔG_H)",
+   "text": "Calculated in most catalysis papers. None measures it. Zhu 2019 comes closest, with STM images of H at phase boundaries."
+  },
+  {
+   "title": "1T helps because it conducts",
+   "text": "Partly tested now. Matching 2H conductivity fixes the overpotential but not the Tafel slope (Voiry 2013). Low contact resistance alone lets 2H match 1T (Voiry 2016). At fixed 1T, aryl groups move η10 348 to 881 mV (Benson 2018). For Pt single atoms the HER gain does not follow conductance (Pan 2022)."
+  },
+  {
+   "title": "A sensor signal means more molecules bound",
+   "text": "Assumed in all gas-sensor papers. None measures binding after exposure."
+  },
+  {
+   "title": "Vacancies create states in the gap",
+   "text": "Calculated in Bertolazzi 2017 and Chang 2022. Measured by STS only with a bound molecule (Simon 2024)."
+  },
+  {
+   "title": "The basal plane, not the edge, is active",
+   "text": "Shown by masking edges (Xu 2022; Zhu 2019; Voiry 2016; Florindo 2023) or by local maps (Sun 2019; Takahashi 2020). Only argued in the film-electrode papers."
+  }
+ ],
+ "hers_note": "Shasha's two atom-chain papers are now counted as line defects. Her nanobubble paper is still shown in its cell but not counted.",
+ "dropped": [
+  {
+   "ref": "Qi 2015, Nat. Commun.",
+   "why": "The current change sits at the contacts, set by edge charges; basal plane not isolated."
+  },
+  {
+   "ref": "Deng 2019, Nanoscale",
+   "why": "Flake ~10 nm thick, about 15 layers."
+  },
+  {
+   "ref": "Li H. 2017, ACS Nano",
+   "why": "Structure only; HER is calculated."
+  },
+  {
+   "ref": "Merida 2018, J. Phys. Chem. C",
+   "why": "Photoemission only; CO binding is calculated."
+  },
+  {
+   "ref": "Er 2019, Chem. Mater.",
+   "why": "Layer number not measured; SERS is not measured binding."
+  },
+  {
+   "ref": "Nguyen 2019, ACS Omega",
+   "why": "N₂ plasma also cuts new edges; whole film is the electrode."
+  },
+  {
+   "ref": "Park 2018, R. Soc. Open Sci.",
+   "why": "Authors place sensing at bilayer-island edges."
+  },
+  {
+   "ref": "Huang J. 2020, Nanoscale",
+   "why": "Flakes are about 18 layers or thicker, and the HER window does not exclude edges."
+  },
+  {
+   "ref": "Heo K. 2018, ACS Appl. Mater. Interfaces",
+   "why": "The device flakes are given as about 45 layers."
+  }
+ ],
+ "round5": {
+  "rule": "Round 2 counts an adsorbed molecule as the handle when it sits directly on the basal plane and its dose or presence is varied. So gas sensors now pass. Molecules bound through a receptor on a dielectric still fail.",
+  "searched": "about 100 candidates",
+  "passed": 33
+ },
+ "round6": {
+  "rule": "Same limits. A third round looked for line defects, single atoms and vacancies, strain, phase and supports.",
+  "searched": "about 60 candidates",
+  "passed": 27
+ },
+ "round7": {
+  "searched": "15 of your PDFs",
+  "passed": 15
+ },
+ "round8": {
+  "searched": "7 more of your PDFs",
+  "passed": 7
+ },
+ "round9": {
+  "searched": "about 75 papers from 2020 to 2026",
+  "passed": 26,
+  "paywalled": 15
+ },
+ "round10": {
+  "searched": "about 110 papers from any year",
+  "passed": 30,
+  "paywalled": 23
+ },
+ "round11": {
+  "searched": "about 100 papers from any year",
+  "passed": 21
+ },
+ "round12": {
+  "searched": "16 of your PDFs",
+  "passed": 15
+ },
+ "round13": {
+  "searched": "10 of your PDFs",
+  "passed": 10
+ },
+ "round14": {
+  "searched": "10 more of your PDFs",
+  "passed": 10
+ },
+ "round15": {
+  "searched": "28 recent papers on molecules and defects (2023 to 2026)",
+  "passed": 4,
+  "paywalled": 4
+ },
+ "round16": {
+  "searched": "12 more of your PDFs",
+  "passed": 10
+ },
+ "version": 13,
+ "version_date": "13 Dec 2026"
+}

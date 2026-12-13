@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoS₂ Structure → Property Atlas</title>
+<meta name="claude:search" content="A structure to property map of the MoS2 basal plane, built from experimental papers. Pick a structural change such as Pt single atoms, S vacancies, strain or the 1T phase and see each property it changes, which way, and how strong the evidence is. Below it sits an evidence grid. Rows are handles such as strain, dopants, S vacancies, 1T phase and molecules; columns are conductivity, catalytic activity and adsorption. Each cell opens its papers and their logic maps, with every link labelled measured, correlated, calculated or assumed. Conflicts, empty cells, filters and a method note sit below the grid, like a living systematic review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1316);--ink:light-dark(#111518,#e8ecef);--soft:light-dark(#5a636b,#a3adb5);
+--line:light-dark(#dfe4e8,#2a3238);--panel:light-dark(#f3f6f7,#171d21);
+--hero:#161c21;--heroink:#eef2f4;--teal:#00A896;--tealink:light-dark(#00796c,#38d1bd);--red:#e62b1e;
+--meas:#00A896;--corr:#3d7fd9;--calc:#8a63d2;--assu:#98a2ab;--phys:#5b6b78;--thin:#6c8aa3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+h3{font-size:19px}
+a{color:var(--tealink)}
+p{margin:.4em 0}
+.wrap{max-width:1240px;margin:0 auto}
+[hidden]{display:none!important}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.lead{font-size:17px;max-width:62ch;color:var(--soft)}
+.muted{color:var(--soft)}
+small,.small{font-size:13.5px}
+/* hero */
+.hero{background:var(--hero);color:var(--heroink)}
+.hero .lead{color:#b9c4cb}
+.hgrid{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:center}
+.figs{display:flex;flex-wrap:wrap;gap:12px 28px;margin:22px 0 14px}
+.fig b{display:block;font:700 36px/1 "Inter Tight",Inter,sans-serif;color:#fff}
+.fig span{font-size:14px;color:#b9c4cb}
+.fig.red b{color:#ff6b5f}.fig.teal b{color:#2fe0c7}
+.credit{font-size:14px;color:#b9c4cb;border-top:1px solid #2c363d;padding-top:12px;margin-top:8px}
+#lattice{width:100%;height:auto;display:block}
+#lattice text{font:600 13px Inter,Arial,sans-serif;fill:#eef2f4}
+/* clickable hexagon, family panel, key findings */
+.hexw{min-width:0}
+#lattice .hsec{cursor:pointer;outline:none}
+#lattice .hsec .hp{fill:#ffffff;fill-opacity:0;stroke:none;transition:fill-opacity .15s}
+#lattice .hsec:hover .hp{fill-opacity:.08}
+#lattice .hsec:focus-visible .hp{fill-opacity:.08;stroke:#2fe0c7;stroke-width:3}
+#lattice .hsec.on .hp{fill:#00A896;fill-opacity:.2;stroke:#2fe0c7;stroke-width:3}
+.hint{font-size:14px;color:#b9c4cb;margin:10px 0 0}
+.famchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.famchips button{font:500 14px Inter,Arial,sans-serif;color:#eef2f4;background:#232c33;border:1px solid #3a464f;border-radius:99px;padding:8px 13px;min-height:44px;cursor:pointer}
+.famchips button:hover{border-color:#2fe0c7}
+.famchips button[aria-pressed=true]{background:#00796c;border-color:#2fe0c7;color:#fff}
+.fampanel{margin-top:14px;background:#1e262c;border:1px solid #2c363d;border-radius:14px;padding:16px 18px;color:#eef2f4}
+.fampanel h3{margin:0 0 4px;font-size:20px;color:#fff}
+.fampanel h4{margin:14px 0 4px;font-size:15px;color:#2fe0c7}
+.fampanel p,.fampanel li{color:#d5dde2;font-size:15px}
+.fampanel ul{margin:4px 0;padding-left:18px}
+.fampanel li{margin:3px 0}
+.hl{font:inherit;color:#8ff0e0;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;text-align:left}
+.hchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.hchips button{font:13.5px Inter,Arial,sans-serif;color:#eef2f4;background:#2a343b;border:1px solid #3a464f;border-radius:99px;padding:6px 10px;min-height:36px;cursor:pointer}
+.hbtn{font:600 14px Inter,Arial,sans-serif;color:#fff;background:#00796c;border:0;border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
+.hbtn.q{background:#2a343b;border:1px solid #3a464f}
+.prow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.keyf{margin:18px 0 6px;border-left:3px solid #00A896;padding-left:14px}
+.keyf h2{font-size:14px;text-transform:uppercase;letter-spacing:.07em;color:#2fe0c7;margin:0 0 6px}
+.keyf ol{margin:0;padding-left:20px}
+.keyf li{margin:5px 0;color:#eef2f4;font-size:16px}
+/* data and citing */
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}
+.dl button{font:500 15px Inter,Arial,sans-serif;display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.dl button:hover{border-color:var(--teal)}
+#dltext{width:100%;max-width:100%;box-sizing:border-box;font:13px/1.4 ui-monospace,Menlo,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+.cite{background:var(--panel);border-radius:10px;padding:12px 14px;max-width:80ch;user-select:all}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:6px max(4vw,16px);max-width:1240px;margin:0 auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--panel)}
+.scroll{overflow-x:auto}
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:18px 0 16px}
+.filters label{display:flex;flex-direction:column;font-size:13.5px;color:var(--soft);gap:4px}
+select,input[type=search]{font:16px Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+.chk{flex-direction:row!important;align-items:center;min-height:44px;color:var(--ink)!important;font-size:15px!important}
+.chk input{width:20px;height:20px;accent-color:var(--teal)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
+/* grid */
+.grid{display:grid;grid-template-columns:12em repeat(var(--nc,3),minmax(0,1fr));gap:8px}
+.gh{font-weight:600;font-size:15px;padding:6px 4px;align-self:end}
+.gh small{display:block;font-weight:400;color:var(--soft)}
+.rh{font:700 18px/1.15 "Inter Tight",Inter,sans-serif;padding:12px 4px;align-self:start}
+.rh small{display:block;font:400 13.5px/1.35 Inter,sans-serif;color:var(--soft);margin-top:4px}
+.cell{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--panel);border:2px solid transparent;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:14.5px;line-height:1.45}
+.cell:hover{border-color:var(--line)}
+.cell.on{border-color:var(--teal)}
+.cell.conflict{box-shadow:inset 4px 0 0 var(--red)}
+.cell.empty{background:repeating-linear-gradient(135deg,var(--panel) 0 10px,transparent 10px 20px);border:2px dashed var(--line)}
+.ctop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ctop b{font:700 30px/1 "Inter Tight",Inter,sans-serif}
+.ctop .n{color:var(--soft)}
+.cl{display:none;font-size:13px;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.t-covered{color:var(--tealink)}.t-conflict{color:var(--red)}.t-thin{color:var(--thin)}.t-empty{color:var(--soft)}
+.hers{font-size:13.5px;color:var(--tealink)}
+.mix{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line)}
+.mix i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:12px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+@media(max-width:760px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .gh{display:none}.rh{padding-top:18px}
+ .cl{display:block}
+ .hgrid{grid-template-columns:minmax(0,1fr)}
+}
+/* cell detail */
+#detail{margin-top:22px}
+.dhead{background:var(--panel);border-radius:14px;padding:18px 20px}
+.alert{border-left:4px solid var(--red);padding:6px 12px;margin:10px 0;background:light-dark(#fff3f2,#2a1614);border-radius:0 8px 8px 0}
+.gapnote{border-left:4px solid var(--soft);padding:6px 12px;margin:10px 0;background:var(--bg);border-radius:0 8px 8px 0}
+.plist{display:grid;gap:10px;margin-top:14px}
+details.paper{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+details.paper>summary{cursor:pointer;padding:12px 16px;list-style:none;display:grid;gap:4px}
+details.paper>summary::-webkit-details-marker{display:none}
+details.paper[open]>summary{border-bottom:1px solid var(--line)}
+.ptitle{font-weight:600}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px;font-size:13.5px;color:var(--soft);align-items:center}
+.chip{font-size:13px;padding:1px 8px;border-radius:99px;background:var(--panel);color:var(--ink);white-space:nowrap}
+.chip.ok{background:var(--teal);color:#fff}
+.chip.warn{background:transparent;border:1px solid var(--red);color:var(--red)}
+.pbody{padding:12px 16px 16px;font-size:15px}
+.kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 12px;margin:6px 0 12px}
+.kv dt{color:var(--soft);font-size:14px}.kv dd{margin:0}
+.line{font-weight:500;background:var(--panel);border-radius:8px;padding:8px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--soft);font-weight:600}
+.lab{display:inline-block;font-size:13px;font-weight:600;color:#fff;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.L-Measured{background:var(--meas)}.L-Correlated{background:var(--corr)}.L-Calculated{background:var(--calc)}.L-Assumed{background:var(--assu);color:#111}.L-Follows{background:var(--phys)}
+tr.dim td{opacity:.45}
+.note{background:light-dark(#e6f7f4,#10302b);border-radius:8px;padding:8px 12px;margin:10px 0}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.card.c{border-top:4px solid var(--red)}
+.side{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;font-size:15px}
+.side b{color:var(--soft);font-weight:600;font-size:14px}
+.card .go{align-self:flex-start;margin-top:auto}
+.new{color:var(--red);font-size:13px;font-weight:600}
+ul.plain{padding-left:1.1em;margin:.4em 0}
+ul.plain li{margin:.35em 0}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.alt{background:var(--panel)}
+#ptable tr{cursor:pointer}
+#ptable tr:hover td{background:var(--panel)}
+/* overlay */
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20;padding:4vh 16px;overflow:auto}
+#ov.show{display:block}
+#ovbox{max-width:860px;margin:0 auto;background:var(--bg);border-radius:14px;padding:6px 0 10px}
+#ovbox .bar{display:flex;justify-content:flex-end;padding:6px 10px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:6px}}
+
+/* structure -> property map */
+.smapw{overflow-x:auto;margin-top:6px;border:1px solid var(--line);border-radius:14px}
+table.smap{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:14px}
+.smap th,.smap td{border:0;border-bottom:1px solid var(--line);padding:4px;text-align:center;vertical-align:middle}
+.smap thead th{font-size:13px;color:var(--soft);font-weight:600;padding:10px 4px;line-height:1.2;vertical-align:bottom}
+.smap thead th small{display:block;font-weight:400;font-size:12px}
+.smap thead tr.grp th{padding:8px 4px 0;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);border-bottom:0}
+.smap .sh{position:sticky;left:0;z-index:1;background:var(--bg);text-align:left;min-width:13em;padding-left:12px}
+.smap tr.fam th{background:var(--panel);text-align:left;font:700 15px "Inter Tight",Inter,sans-serif;padding:9px 12px;position:sticky;left:0}
+.sbtn{background:none;border:0;padding:8px 4px;min-height:40px;text-align:left;cursor:pointer;font-weight:600;width:100%;border-radius:8px}
+.sbtn:hover,.sbtn.on{background:var(--panel)}
+.sbtn.on{box-shadow:inset 3px 0 0 var(--teal)}
+.sbtn small{font-weight:400;color:var(--soft)}
+.ec{width:100%;min-width:52px;min-height:44px;border-radius:9px;border:2px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;color:#fff;font-weight:700;font-size:17px;line-height:1}
+.ec small{font-size:12px;font-weight:600;opacity:.92}
+.ec.assu-only{background:transparent!important;border:2px dashed var(--assu);color:var(--ink)}
+.ec.L-Assumed{color:#111}
+.ec:hover{filter:brightness(1.08)}
+.ec.on{outline:3px solid var(--ink);outline-offset:1px}
+.ec.dis{box-shadow:inset 0 0 0 2px var(--red)}
+.nodata{color:var(--line);font-size:18px}
+.glyphs{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:12px 0 0}
+.glyphs span{display:inline-flex;align-items:center;gap:6px}
+.glyphs b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--panel);font-size:15px}
+/* profile */
+#profile{margin-top:24px}
+.phead{background:var(--hero);color:var(--heroink);border-radius:14px;padding:18px 20px}
+.phead h3{font-size:24px}
+.phead p{color:#b9c4cb}
+.ptag{display:inline-block;font-size:13px;color:#2fe0c7;font-weight:600;margin-bottom:4px}
+.pgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px;margin-top:16px}
+.pgroup h4{margin:0 0 8px;font:700 16px "Inter Tight",Inter,sans-serif}
+details.prop{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--bg)}
+details.prop>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px}
+details.prop>summary::-webkit-details-marker{display:none}
+details.prop[open]>summary{border-bottom:1px solid var(--line)}
+details.prop.flash{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+.big{font:700 22px/1 "Inter Tight",Inter,sans-serif;text-align:center}
+.pname{font-weight:600}
+.pname small{display:block;font-weight:400;color:var(--soft)}
+.lcount{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.etab{padding:6px 10px 10px}
+.etab td{font-size:14px}
+.pbtn{background:none;border:0;padding:0;color:var(--tealink);text-decoration:underline;cursor:pointer;text-align:left;font-weight:600}
+.missing{border:2px dashed var(--line);border-radius:12px;padding:12px 16px;margin-top:16px}
+.missing b{display:block;margin-bottom:4px}
+.chip.new2{background:var(--teal);color:#fff;font-size:12px}
+@media(max-width:600px){details.prop>summary{grid-template-columns:2em minmax(0,1fr)}.lcount{grid-column:2;justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero band">
+ <div class="wrap hgrid">
+  <div>
+   <h1>MoS₂ Structure → Property Atlas</h1>
+   <p class="lead">Pick a structural change, such as Pt single atoms or S vacancies. See every property it changes, which way, and whether each link was measured, calculated or only assumed.</p>
+   <div class="figs" id="figs"></div>
+   <div class="keyf" id="keyf" hidden><h2>Three key findings</h2><ol id="keyfl"></ol></div>
+   <p class="credit" id="credit">Built by Shasha Guo (Cornell University). Papers were read and mapped with AI help, and every link is labelled by its evidence.</p>
+  </div>
+  <div class="hexw">
+  <svg id="lattice" viewBox="0 0 760 480" role="group" aria-label="A MoS2 layer drawn as a hexagon split into six parts, one for each family of structural change: 1 strain, a stretched and distorted lattice; 2 dopants and single atoms, a substituted dopant and an atom on top; 3 point and line defects, an S vacancy and a metal atom chain; 4 phase, the 1T stacking with the bottom S layer offset; 5 molecules on the surface, an electron donor giving electrons to the sheet and an electron acceptor taking them; 6 support, gate and environment, a support under the layer, a gate and a water molecule. Each part is a button that shows that family."></svg>
+  <p class="hint">Pick a family to see its strongest measured links and its gaps. The map below filters to it.</p>
+  <div class="famchips" id="famchips" role="group" aria-label="Structure families"></div>
+  <div class="fampanel" id="fampanel" hidden aria-live="polite"></div>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+ <a href="#map">Structure → property</a><a href="#grid">Evidence grid</a><a href="#conflicts">Conflicts</a><a href="#gaps">Empty cells</a><a href="#links">Across columns</a><a href="#papers">All papers</a><a href="#next" id="navnext" hidden>Coming next</a><a href="#method">Method</a><a href="#data">Data and citing</a>
+</div></nav>
+
+<main>
+<section class="band" id="map">
+ <div class="wrap">
+  <h2>Structure → property</h2>
+  <p class="lead" id="maplead">Loading the papers…</p>
+  <div class="filters">
+   <label for="mFam">Structure family<select id="mFam"><option value="">All families</option></select></label>
+   <label for="mLab">Evidence<select id="mLab"><option value="">Any label</option><option value="noassu">Leave out assumed links</option><option value="meas">Measured only</option></select></label>
+   <label for="mScale">Scale<select id="mScale"><option value="">Any scale</option><option value="local">Local</option><option value="single">Single flake</option><option value="bulk">Bulk average</option></select></label>
+   <button class="btn" id="mReset" type="button">Clear filters</button>
+  </div>
+  <div class="smapw"><table class="smap" id="smap"></table></div>
+  <div class="glyphs" id="glyphs"></div>
+  <div id="profile"></div>
+ </div>
+</section>
+
+<section class="band alt" id="grid">
+ <div class="wrap">
+  <h2>The evidence grid</h2>
+  <p class="lead" id="gridlead">Loading the papers…</p>
+  <div class="filters">
+   <label for="fRow">Handle<select id="fRow"><option value="">All handles</option></select></label>
+   <label for="fCol">Property<select id="fCol"><option value="">All properties</option></select></label>
+   <label for="fLab">Evidence<select id="fLab">
+    <option value="">Any link</option><option>Measured</option><option>Correlated</option><option>Calculated</option><option>Assumed</option><option>Follows from physics</option></select></label>
+   <label for="fScale">Scale<select id="fScale"><option value="">Any scale</option><option value="local">Local</option><option value="single">Single flake</option><option value="bulk">Bulk average</option></select></label>
+   <label class="chk" for="fBord"><input type="checkbox" id="fBord" checked> Include borderline papers</label>
+   <button class="btn" id="fReset" type="button">Clear filters</button>
+  </div>
+  <div class="grid" id="gridbox"></div>
+  <div class="legend" id="legend"></div>
+  <div id="detail"></div>
+ </div>
+</section>
+
+<section class="band" id="conflicts">
+ <div class="wrap">
+  <h2>Conflicts between papers</h2>
+  <p class="lead">Seven places where papers disagree. Three set a measurement against a measurement; four set a measurement against a calculation.</p>
+  <div class="cards" id="conflictbox"></div>
+ </div>
+</section>
+
+<section class="band alt" id="gaps">
+ <div class="wrap">
+  <h2>Empty cells next to full ones</h2>
+  <p class="lead">Strain → adsorption is the clearest gap. Its neighbours are full and agree, and only calculation has filled it.</p>
+  <div class="cards" id="gapbox"></div>
+ </div>
+</section>
+
+<section class="band" id="links">
+ <div class="wrap cols2">
+  <div>
+   <h2>Links across columns</h2>
+   <p class="muted">Few papers measure two properties on the same sample. These are the ones that do, or that read one through the other.</p>
+   <div class="scroll"><table class="stack" id="xtable"><thead><tr><th>Link</th><th>Papers</th><th>Label</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div>
+   <h2>Claims that rest on calculation</h2>
+   <p class="muted">The handle and the property are usually measured. The step between them usually is not.</p>
+   <ul class="plain" id="assume"></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="papers">
+ <div class="wrap">
+  <h2>All papers</h2>
+  <div class="filters"><label for="q" style="flex:1 1 280px">Search author, title, handle or journal<input type="search" id="q" placeholder="e.g. thiol, Voiry, gate"></label></div>
+  <p class="muted small" id="pcount"></p>
+  <div class="scroll"><table class="stack" id="ptable"><thead><tr><th>Paper</th><th>Short title</th><th>Cells</th><th>Scale</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<section class="band" id="next" hidden>
+ <div class="wrap">
+  <h2>Coming next</h2>
+  <p class="small muted">Only you see this part. Visitors to the site do not.</p>
+  <p class="lead" id="nextlead"></p>
+  <div class="cols2" id="nextbox"></div>
+ </div>
+</section>
+
+<section class="band alt" id="method">
+ <div class="wrap cols2">
+  <div>
+   <h2>How papers were chosen</h2>
+   <ul class="plain">
+    <li>Monolayer or few-layer MoS₂ only. No bulk powders, and no edge-dominated samples unless the basal plane is isolated.</li>
+    <li>A paper enters only if it changes a handle on the basal plane and measures conductivity, catalytic activity or adsorption.</li>
+    <li>Gas sensors count only when a handle is varied. Pure calculation papers are named, not mapped.</li>
+    <li>The same search terms were run for every handle, so a thin cell is a result, not a search artefact.</li>
+    <li>Open full text was read directly. Paywalled papers were read from PDFs the site author supplied; their supplements were not seen.</li>
+    <li>Second round: an adsorbed molecule now counts as the structural change when it sits directly on the basal plane and its dose or presence is varied. So gas sensors on monolayer or few-layer MoS₂ now pass. Molecules held by a receptor on a dielectric still fail.</li>
+   </ul>
+   <p class="small muted" id="round5"></p>
+   <h3 style="margin-top:18px">Dropped at mapping</h3>
+   <ul class="plain small" id="dropped"></ul>
+  </div>
+  <div>
+   <h2>How links were labelled</h2>
+   <div class="scroll"><table class="stack"><thead><tr><th>Label</th><th>Meaning</th></tr></thead><tbody id="labtable"></tbody></table></div>
+   <p style="margin-top:14px">Each paper was read and mapped by an AI model before publishing: handle, sample, medium, scale, main line, and every link with its figure or table. No AI model runs on this site. Key links were then checked by hand against the papers; those papers carry a “checked” mark.</p>
+   <p class="muted small">Scale: local (STM, SECM, single-molecule or micro-PL maps), single flake (one device or microcell), or bulk average (film electrode, many flakes).</p>
+   <h3 style="margin-top:18px">How structure → property links were made</h3>
+   <ul class="plain">
+    <li>Each paper link was split into one structural change and one property, with a direction. The label stays the one the paper link carries.</li>
+    <li>Direction comes only from the paper map. If the map gives no baseline, the direction is left open.</li>
+    <li>A square shows the best label among its links. Assumed links count only when nothing stronger exists.</li>
+    <li>Hydrogen adsorption: up means stronger H binding. Pristine 2H basal plane binds H weakly, so a fall in ΔG_H toward 0 counts as up.</li>
+    <li>Electrons: up means more n-type. Gate field: up means a more positive gate.</li>
+    <li>An arrow says which way, not how much. Numbers sit in each paper's row.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+<section class="band" id="data">
+ <div class="wrap">
+  <h2>Data and citing</h2>
+  <p class="lead" id="verline">Loading…</p>
+  <div class="dl">
+   <button type="button" data-dl="data/links.csv" data-fn="mos2-atlas-links.csv">Structure → property links (CSV)</button>
+   <button type="button" data-dl="data/papers.csv" data-fn="mos2-atlas-papers.csv">Papers (CSV)</button>
+   <button type="button" data-dl="data/effects.json" data-fn="mos2-atlas-links.json">Links (JSON)</button>
+   <button type="button" data-dl="data/papers.json" data-fn="mos2-atlas-papers.json">Papers (JSON)</button>
+  </div>
+  <p class="small muted" id="dlmsg" aria-live="polite"></p>
+  <div id="dlfall" hidden><textarea id="dltext" readonly rows="10" aria-label="File contents to copy"></textarea></div>
+  <h3>How to cite</h3>
+  <p class="cite" id="cite"></p>
+  <p class="small muted">The version number changes whenever papers are added, so please cite the version you used.</p>
+ </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap small muted" id="foot">Built by Shasha Guo (Cornell University). Papers were read and mapped with AI help, and every link is labelled by its evidence.</div></footer>
+
+<div id="ov" role="dialog" aria-modal="true" aria-label="Paper map"><div id="ovbox"><div class="bar"><button class="btn" id="ovx" type="button">Close</button></div><div id="ovc"></div></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(u||'')?u:null;
+const LABS=['Measured','Correlated','Calculated','Assumed','Follows from physics'];
+const LCLS=l=>'L-'+l.split(' ')[0];
+const LVAR={Measured:'--meas',Correlated:'--corr',Calculated:'--calc',Assumed:'--assu','Follows from physics':'--phys'};
+const LMEAN={Measured:'The paper measured it directly.',Correlated:'Two measured quantities move together. The handle was set by the authors or varied naturally.',Calculated:'From DFT or other computation in the paper, not measured.',Assumed:'Taken from theory or literature, or proposed without a test in the paper.','Follows from physics':'Must be true by geometry or physical law.'};
+const STAT={covered:'Agree',conflict:'Conflict',thin:'Thin',empty:'Empty'};
+let P=[],G=null,PEND=[],cur=null;
+
+/* lattice picture */
+function lattice(){
+ const svg=$('#lattice');const a=50,h=a*Math.sqrt(3)/2,cx=380,cy=240,Rh=180,BL=a/Math.sqrt(3),D=Math.PI/180;
+ const inHex=(x,y)=>{const dx=x-cx,dy=y-cy,m=Rh*Math.sqrt(3)/2;return [0,60,120].every(t=>Math.abs(dx*Math.cos(t*D)+dy*Math.sin(t*D))<=m);};
+ const pol=(x,y)=>{const r=Math.hypot(x-cx,y-cy);let g=Math.atan2(y-cy,x-cx)/D;g=(g+360)%360;return[r,g];};
+ const sect=(x,y)=>{const g=pol(x,y)[1];return Math.floor(((g+30)%360)/60);}; // 0:right 1:bottom-right 2:bottom-left 3:left 4:top-left 5:top-right
+ const at=(ang,r)=>[cx+r*Math.cos(ang*D),cy+r*Math.sin(ang*D)];
+ const near=(L,p)=>L.reduce((b,q)=>Math.hypot(q[0]-p[0],q[1]-p[1])<Math.hypot(b[0]-p[0],b[1]-p[1])?q:b);
+ const mo=[],s=[];
+ for(let j=-6;j<=6;j++)for(let i=-8;i<=8;i++){const x=cx+i*a+j*a/2,y=cy+j*h;if(inHex(x,y))mo.push([x,y,i,j]);const sx=x+a/2,sy=y+h/3;if(inHex(sx,sy))s.push([sx,sy,i,j]);}
+ // sector 4 (top-left, 240°): strain bubble
+ const bub=at(240,100),RB=74;
+ const W=([x,y])=>{const dx=x-bub[0],dy=y-bub[1],r=Math.hypot(dx,dy);if(r>=RB)return[x,y];const t=1-r/RB,k=0.38*t*t+0.1*t;return[x+dx*k*1.15+4*Math.sin(dy/11)*t,y+dy*k*0.85+4*Math.cos(dx/12)*t];};
+ const mix=t=>{t=Math.max(0,Math.min(1,t));const c0=[86,100,110],c1=[255,122,69];return`rgb(${c0.map((v,i)=>Math.round(v+(c1[i]-v)*t)).join(',')})`;};
+ const vtx=k=>at(-90+60*k,Rh);
+ const wedge=(k,r0,dx=0,dy=0)=>{const A=at(-30+60*k-30,r0),B=vtx(k),C=vtx(k+1),E=at(-30+60*k+30,r0);return`${A[0]+dx},${A[1]+dy} ${B[0]+dx},${B[1]+dy} ${C[0]+dx},${C[1]+dy} ${E[0]+dx},${E[1]+dy}`;};
+ // vertices: k=0 top, 1 top-right, 2 bottom-right, 3 bottom, 4 bottom-left, 5 top-left. wedge between vtx(k) and vtx(k+1) faces mid angle -60+60k
+ let o=`<defs><radialGradient id="bg1" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#26313a"/><stop offset="1" stop-color="#161c21"/></radialGradient><radialGradient id="bub" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff7a45" stop-opacity=".32"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient><filter id="glow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#3a4652"/><path d="M0 0V8" stroke="#55636f" stroke-width="2"/></pattern><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`;
+ o+=`<rect width="760" height="480" rx="16" fill="url(#bg1)"/>`;
+ // 6 support: a substrate slab under the left wedge, shifted down
+ o+=`<polygon points="${wedge(3,30,-10,12)}" fill="url(#hatch)" opacity=".95"/>`;
+ // 4 phase: teal tint on the bottom-right wedge
+ o+=`<polygon points="${wedge(1,30)}" fill="#00A896" opacity=".2"/>`;
+ o+=`<circle cx="${bub[0]}" cy="${bub[1]}" r="${RB+8}" fill="url(#bub)"/>`;
+ // bonds
+ for(const [x,y] of mo){const A=W([x,y]);for(const [dx,dy] of [[a/2,h/3],[-a/2,h/3],[0,-2*h/3]]){if(!inHex(x+dx,y+dy))continue;const B=W([x+dx,y+dy]);const st=Math.hypot(B[0]-A[0],B[1]-A[1])/BL-1;
+  o+=`<path d="M${A[0].toFixed(1)} ${A[1].toFixed(1)}L${B[0].toFixed(1)} ${B[1].toFixed(1)}" stroke="${mix(st/0.3)}" stroke-width="${st>0.04?2.4:1.8}"/>`;}}
+ // 3 point and line defects (right wedge): metal atom chain along the centre row, S vacancy below it
+ const chain=mo.filter(p=>p[3]==0&&p[0]-cx>=45&&p[0]-cx<=160);
+ const cp=chain.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+ o+=`<path d="M${cp}" stroke="#bfe9ff" stroke-width="10" opacity=".55" filter="url(#glow)" fill="none"/><path d="M${cp}" stroke="#dff4ff" stroke-width="3" fill="none"/>`;
+ const vac=near(s.filter(p=>sect(p[0],p[1])==0),at(22,125));
+ // 4 phase: bottom-layer S seen at the other hollow site (1T stacking)
+ for(const [x,y] of mo){const bx=x,by=y+2*h/3;if(!inHex(bx,by))continue;const [r]=pol(bx,by);if(sect(bx,by)==1&&r>40)o+=`<circle cx="${bx}" cy="${by}" r="6.5" fill="#a8862a" stroke="#e8c547" stroke-width="1"/>`;}
+ for(const p of s){const [x,y]=W(p);if(p===vac){o+=`<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="#e8c547" stroke-width="2" stroke-dasharray="3 3"/>`;continue;}o+=`<circle cx="${x}" cy="${y}" r="8" fill="#e8c547"/><circle cx="${x-2.2}" cy="${y-2.2}" r="2.6" fill="#fff3b8"/>`;}
+ // 2 dopants and single atoms (top-right wedge)
+ const dop=near(mo.filter(p=>sect(p[0],p[1])==5),at(-62,88));
+ for(const p of mo){const [x,y]=W(p);const d=p===dop,c=chain.includes(p);
+  o+=`<circle cx="${x}" cy="${y}" r="${c?11.5:10.5}" fill="${d?'#e62b1e':c?'#c9ced6':'#7fa7c4'}"${c?' stroke="#fff" stroke-width="1.5"':''}/><circle cx="${x-3}" cy="${y-3}" r="3.5" fill="${d?'#ff9b92':c?'#fff':'#d6e7f2'}"/>`;}
+ const ad=at(-38,140);
+ o+=`<ellipse cx="${ad[0]+3}" cy="${ad[1]+9}" rx="10" ry="4" fill="#000" opacity=".35"/><circle cx="${ad[0]}" cy="${ad[1]}" r="10" fill="#e62b1e" stroke="#ffd2cd" stroke-width="2"/><circle cx="${ad[0]-3}" cy="${ad[1]-3}" r="3.2" fill="#ff9b92"/>`;
+ // 1 strain arrows
+ for(const g of [190,240,290]){const t=g*D;o+=`<path d="M${(bub[0]+RB*0.45*Math.cos(t)).toFixed(1)} ${(bub[1]+RB*0.45*Math.sin(t)).toFixed(1)}L${(bub[0]+RB*0.98*Math.cos(t)).toFixed(1)} ${(bub[1]+RB*0.98*Math.sin(t)).toFixed(1)}" stroke="#ff9a6b" stroke-width="2.2" marker-end="url(#ah)"/>`;}
+ // 5 molecules (bottom-left wedge): donor gives electrons, acceptor takes them
+ const dS=near(s.filter(p=>sect(p[0],p[1])==2),at(105,100)),aS=near(s.filter(p=>sect(p[0],p[1])==2),at(138,128));
+ {const [nx,ny]=dS,X=nx-6,Y=ny-42;let hx='';for(let k=0;k<6;k++){const t=60*k*D+Math.PI/6;hx+=(k?'L':'M')+(X+14*Math.cos(t)).toFixed(1)+' '+(Y+14*Math.sin(t)).toFixed(1);}
+  o+=`<path d="M${X+2} ${Y+16}L${nx} ${ny-10}" stroke="#8ec5ff" stroke-width="2.4" marker-end="url(#ah)"/><path d="${hx}Z" fill="#2a5fa8" stroke="#8ec5ff" stroke-width="2.5"/><text x="${X}" y="${Y+5}" text-anchor="middle" style="font-size:14px">+</text><text x="${X+8}" y="${Y+32}" style="font-size:11px;fill:#8ec5ff">e⁻</text>`;}
+ {const [qx,qy]=aS,X=qx-26,Y=qy-44;
+  o+=`<path d="M${qx-3} ${qy-10}L${X+5} ${Y+12}" stroke="#ffb15c" stroke-width="2.4" marker-end="url(#ah)"/><path d="M${X} ${Y-16}L${X+15} ${Y+10}L${X-15} ${Y+10}Z" fill="#8a4a12" stroke="#ffb15c" stroke-width="2.5"/><text x="${X}" y="${Y+6}" text-anchor="middle" style="font-size:15px">−</text><text x="${X-20}" y="${Y+30}" style="font-size:11px;fill:#ffb15c">e⁻</text>`;}
+ // 6 support, gate and environment (left wedge): gate electrode and a water molecule
+ const gt=at(170,150);o+=`<rect x="${gt[0]-14}" y="${gt[1]+16}" width="40" height="9" rx="2" fill="#c9a227"/><text x="${gt[0]+6}" y="${gt[1]+44}" text-anchor="middle" style="font-size:12px;fill:#f1d36b">V<tspan style="font-size:9px" dy="3">g</tspan></text>`;
+ const w=at(198,118);o+=`<circle cx="${w[0]}" cy="${w[1]-14}" r="8" fill="#e05a4f" stroke="#fff" stroke-width="1"/><circle cx="${w[0]-10}" cy="${w[1]-7}" r="4.5" fill="#f4f6f8"/><circle cx="${w[0]+10}" cy="${w[1]-7}" r="4.5" fill="#f4f6f8"/>`;
+ // sector lines and outline
+ for(let k=0;k<6;k++){const V=vtx(k);o+=`<path d="M${cx} ${cy}L${V[0].toFixed(1)} ${V[1].toFixed(1)}" stroke="#eef2f4" stroke-width="1.2" stroke-dasharray="5 6" opacity=".3"/>`;}
+ o+=`<polygon points="${[0,1,2,3,4,5].map(k=>vtx(k).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#eef2f4" stroke-opacity=".45" stroke-width="1.2"/>`;
+ // family labels around the hexagon, in the site's order
+ const F=[[240,'1','Strain',''],[300,'2','Dopants and','single atoms'],[0,'3','Point and','line defects'],[60,'4','Phase','(1T/1T′)'],[120,'5','Molecules on the','surface (donor, acceptor)'],[180,'6','Support, gate','and environment']];
+ for(const [g,n,l1,l2] of F){const [x,y]=at(g,Rh*(g%180==0?1.02:0.98)+22),c=Math.cos(g*D),an=c>0.3?'start':c<-0.3?'end':'middle',sg=an==='start'?1:an==='end'?-1:0;
+  const bx=x,tx=x+sg*17,y1=l2?y-6:y+5;
+  o+=`<circle cx="${bx}" cy="${y-1}" r="11" fill="#00A896"/><text x="${bx}" y="${y+4}" text-anchor="middle" style="font-size:13px;fill:#fff">${n}</text>`;
+  o+=`<text x="${tx}" y="${y1}" text-anchor="${an}" style="font-size:14px">${l1}</text>`+(l2?`<text x="${tx}" y="${y1+16}" text-anchor="${an}" style="font-size:14px">${l2}</text>`:'');}
+ // clickable family sectors (drawn last, on top). Site numbers 5 and 6 are families 6 and 5.
+ for(const [g,fam] of [[240,1],[300,2],[0,3],[60,4],[120,6],[180,5]]){const k=((g+60)/60)%6,V1=vtx(k),V2=vtx((k+1)%6),L=at(g,Rh+22);
+  o+=`<g class="hsec" data-hf="${fam}" tabindex="0" role="button" aria-pressed="false" aria-label="${esc(FAM[fam])}: show its links"><polygon class="hp" points="${cx},${cy} ${V1[0].toFixed(1)},${V1[1].toFixed(1)} ${V2[0].toFixed(1)},${V2[1].toFixed(1)}"/><circle class="hp" cx="${L[0].toFixed(1)}" cy="${L[1].toFixed(1)}" r="34"/></g>`;}
+ svg.innerHTML=o;
+}
+
+function scaleKey(s){s=(s||'').toLowerCase();return{local:/local|stm|secm|seccm/.test(s),single:/single flake|single device|one flake/.test(s),bulk:/bulk/.test(s)};}
+function filt(){return{row:$('#fRow').value,col:$('#fCol').value,lab:$('#fLab').value,scale:$('#fScale').value,bord:$('#fBord').checked};}
+function passPaper(p,f,col){
+ if(!f.bord&&p.borderline)return false;
+ if(f.scale&&!scaleKey(p.scale)[f.scale])return false;
+ if(f.lab&&!p.links.some(l=>l.label===f.lab&&(!col||l.column===col)))return false;
+ return true;
+}
+function inCell(p,r,c){return p.cells.some(x=>x.row==r&&x.column===c);}
+function cellPapers(r,c,f){return P.filter(p=>inCell(p,r,c)&&passPaper(p,f,c));}
+
+function drawGrid(){
+ const f=filt();
+ const rows=G.rows.filter(r=>!f.row||r.n==f.row),cols=G.columns.filter(c=>!f.col||c.key===f.col);
+ const box=$('#gridbox');box.style.setProperty('--nc',cols.length);
+ let h='<div></div>'+cols.map(c=>`<div class="gh">${esc(c.name)}<small>${esc(c.desc)}</small></div>`).join('');
+ for(const r of rows){
+  h+=`<div class="rh">${esc(r.name)}<small>${esc(r.desc)}</small></div>`;
+  for(const c of cols){
+   const k=r.n+'-'+c.key,info=G.cells[k]||{},ps=cellPapers(r.n,c.key,f);
+   const ls=ps.flatMap(p=>p.links.filter(l=>l.column===c.key));
+   const tot=ls.length||1;
+   const mix=LABS.map(L=>{const n=ls.filter(l=>l.label===L).length;return n?`<i style="width:${(100*n/tot).toFixed(1)}%;background:var(${LVAR[L]})" title="${esc(L)}: ${n}"></i>`:''}).join('');
+   const st=info.status||'thin';
+   h+=`<button type="button" class="cell ${esc(st)}${cur===k?' on':''}" data-k="${esc(k)}" aria-label="${esc(r.name)} and ${esc(c.name)}: ${ps.length} papers">
+    <span class="cl">${esc(c.name)}</span>
+    <span class="ctop"><b>${ps.length}</b><span class="n">paper${ps.length==1?'':'s'}</span><span class="tag t-${esc(st)}">${esc(STAT[st]||st)}</span></span>
+    <span>${esc(info.text||'')}</span>
+    ${info.hers?`<span class="hers">Also Shasha's own: ${esc(info.hers)}</span>`:''}
+    <span class="mix" aria-hidden="true">${mix}</span></button>`;
+  }
+ }
+ box.innerHTML=h;
+ const n=P.filter(p=>passPaper(p,f,null)).length;
+ $('#gridlead').textContent=`${n} of ${P.length} papers shown. Each cell counts the papers that vary that handle and measure that property; a paper can sit in more than one cell. The bar under each cell shows its links by label.`;
+ if(cur)drawDetail(cur,false,true);
+}
+
+function linkRows(p,col,lab){
+ return p.links.map(l=>{const dim=(lab&&l.label!==lab)||(col&&l.column!==col&&l.column!=='other');
+  return `<tr class="${dim?'dim':''}"><td>${esc(l.text)}</td><td><span class="lab ${LCLS(l.label)}">${esc(l.label)}</span>${l.how?` <span class="small muted">${esc(l.how)}</span>`:''}</td><td class="small">${esc(l.evidence)}</td></tr>`}).join('');
+}
+function paperBody(p,col,lab){
+ const doi=p.doi?`https://doi.org/${encodeURI(p.doi)}`:null,u=safeUrl(p.url_read);
+ const cells=p.cells.map(c=>`${G.rows[c.row-1].name} × ${G.columns.find(x=>x.key===c.column).name}`).join('; ');
+ return `<div class="pbody">
+  <p><b>${esc(p.title)}</b><br><span class="muted">${esc(p.authors_short)}, ${esc(p.journal)} ${esc(p.year)}.</span>
+  ${doi?` <a href="${esc(doi)}">DOI</a>`:''}${u&&!/^https:\/\/doi\.org\//.test(u)?` · <a href="${esc(u)}">${doi?'Open copy read':'Paper (preprint or open copy)'}</a>`:''}${(p.source==='supplied PDF'||p.source==='her PDF')?' · <span class="muted">read from a PDF Shasha supplied</span>':''}</p>
+  ${p.user_note?`<div class="note"><b>Hand check:</b> ${esc(p.user_note)}</div>`:''}
+  <div class="line">${esc(p.main_line)}</div>
+  <dl class="kv"><dt>Question</dt><dd>${esc(p.question)}</dd><dt>Handle</dt><dd>${esc(p.handles)}</dd><dt>Cells</dt><dd>${esc(cells)}</dd><dt>Sample</dt><dd>${esc(p.sample)}</dd><dt>Medium</dt><dd>${esc(p.medium)}</dd><dt>Scale</dt><dd>${esc(p.scale)}</dd><dt>Basal plane</dt><dd>${esc(p.isolation)}</dd></dl>
+  <div class="scroll"><table class="stack"><thead><tr><th>Link</th><th>Label</th><th>Evidence</th></tr></thead><tbody>${linkRows(p,col,lab)}</tbody></table></div>
+  <dl class="kv" style="margin-top:12px"><dt>Result</dt><dd>${esc(p.result)}</dd><dt>Other columns</dt><dd>${esc(p.cross_column)}</dd><dt>Doubts</dt><dd>${esc(p.doubts)}</dd>${p.grid_point_notes?`<dt>Bears on</dt><dd>${esc(p.grid_point_notes)}</dd>`:''}</dl>
+ </div>`;
+}
+function chips(p){
+ return `${p.checked?'<span class="chip ok">checked</span>':''}${p.borderline?'<span class="chip warn">borderline</span>':''}<span class="chip">${esc(p.scale.split(/[;(]/)[0].trim())}</span>`;
+}
+function drawDetail(k,scroll,keep){
+ cur=k;const [r,c]=k.split('-');const row=G.rows[r-1],col=G.columns.find(x=>x.key===c);if(!row||!col)return;
+ const f=filt(),ps=cellPapers(+r,c,f),info=G.cells[k]||{};
+ const cf=G.conflicts.filter(x=>x.cell===k),gp=G.gaps.filter(x=>x.cell===k);
+ let h=`<div class="dhead"><h3>${esc(row.name)} × ${esc(col.name)}</h3><p>${esc(info.text||'')}</p>
+  ${cf.map(x=>`<div class="alert"><b>Conflict: ${esc(x.title)}</b> ${esc(x.a)} <i>Against:</i> ${esc(x.b)}</div>`).join('')}
+  ${gp.map(x=>`<div class="gapnote"><b>Gap: ${esc(x.title)}.</b> ${esc(x.text)}</div>`).join('')}
+  ${info.hers?`<p class="hers">Also Shasha's own paper: ${esc(info.hers)} (not counted).</p>`:''}
+  <p class="small muted">${ps.length} paper${ps.length==1?'':'s'}${f.lab?`, with at least one ${esc(f.lab.toLowerCase())} link here`:''}. Open a paper for its logic map. Links for other columns are greyed.</p></div>
+  <div class="plist">${ps.map(p=>`<details class="paper"><summary><span class="ptitle">${esc(p.first_author.split(' ')[0])} ${esc(p.year)} · ${esc(p.short_title)}</span><span class="pmeta">${esc(p.journal)} ${chips(p)}</span><span class="small">${esc(p.result)}</span></summary>${paperBody(p,c,f.lab)}</details>`).join('')||'<p class="muted">No paper matches these filters.</p>'}</div>`;
+ $('#detail').innerHTML=h;
+ document.querySelectorAll('.cell').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ if(scroll)$('#detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+ if(!keep&&location.hash!=='#cell-'+k)history.replaceState(null,'','#cell-'+k);
+}
+
+function drawStatic(){
+ const nConf=G.conflicts.length,nChecked=P.filter(p=>p.checked).length;
+ $('#figs').innerHTML=[[P.length,'papers mapped','teal'],[P.reduce((s,p)=>s+p.links.length,0),'labelled links',''],[nConf,'conflicts','red'],[G.gaps.length,'empty cells','']].map(([n,t,c])=>`<div class="fig ${c}"><b>${n}</b><span>${t}</span></div>`).join('');
+ $('#fRow').innerHTML+=G.rows.map(r=>`<option value="${r.n}">${esc(r.name)}</option>`).join('');
+ $('#fCol').innerHTML+=G.columns.map(c=>`<option value="${esc(c.key)}">${esc(c.name)}</option>`).join('');
+ $('#legend').innerHTML=LABS.map(L=>`<span><i class="dot" style="background:var(${LVAR[L]})"></i>${esc(L)}</span>`).join('')+'<span><i class="dot" style="background:var(--red)"></i>Conflict in cell</span><span><i class="dot" style="border:2px dashed var(--soft)"></i>Empty cell</span>';
+ const cname=k=>{const [r,c]=k.split('-');return `${G.rows[r-1].name} × ${G.columns.find(x=>x.key===c).name}`};
+ $('#conflictbox').innerHTML=G.conflicts.map(x=>`<article class="card c"><h3>${esc(x.title)}</h3>${x.new?'<span class="new">New with the open papers</span>':''}
+  <div class="side"><b>One side</b><span>${esc(x.a)}</span></div><div class="side"><b>Other side</b><span>${esc(x.b)}</span></div>
+  <p class="small muted">${esc(x.kind)}</p><p><b>Possible reason.</b> ${esc(x.why)}</p>
+  <button class="btn go" type="button" data-k="${esc(x.cell)}">Open ${esc(cname(x.cell))}</button></article>`).join('');
+ $('#gapbox').innerHTML=G.gaps.map(x=>`<article class="card"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><button class="btn go" type="button" data-k="${esc(x.cell)}">Open the cell</button></article>`).join('');
+ $('#xtable tbody').innerHTML=G.links.map(x=>`<tr><td>${esc(x.text)}</td><td>${esc(x.papers)}</td><td>${esc(x.label)}</td></tr>`).join('');
+ $('#assume').innerHTML=G.assumptions.map(x=>`<li><b>${esc(x.title)}.</b> ${esc(x.text)}</li>`).join('');
+ $('#dropped').innerHTML=G.dropped.map(x=>`<li><b>${esc(x.ref)}</b>: ${esc(x.why)}</li>`).join('');
+ {const r=G.round5,q=G.round6;let t='';if(r)t+=`Second round: ${r.searched} checked, ${r.passed} passed. Most that failed were too thick, bound through a receptor, or not openly readable. `;if(q)t+=`Third round: ${q.searched} checked, ${q.passed} passed, for line defects, single atoms and vacancies, strain, phase and supports. Shasha’s two atom-chain papers were added too. `;if(G.round7)t+=`Fourth round: ${G.round7.searched} read, ${G.round7.passed} mapped. `;if(G.round8)t+=`Fifth round: ${G.round8.searched} read, ${G.round8.passed} mapped. `;if(G.round9)t+=`Sixth round: ${G.round9.searched} checked, ${G.round9.passed} open ones mapped, ${G.round9.paywalled} paywalled ones kept on a list to read later. `;if(G.round10)t+=`Seventh round: ${G.round10.searched} checked, ${G.round10.passed} open ones mapped, ${G.round10.paywalled} more kept on that list. `;if(G.round11)t+=`Eighth round: ${G.round11.searched} checked, ${G.round11.passed} open ones mapped. `;if(G.round12)t+=`Ninth round: ${G.round12.searched} read, ${G.round12.passed} mapped. `;if(G.round13)t+=`Tenth round: ${G.round13.searched} read, ${G.round13.passed} mapped. `;if(G.round14)t+=`Eleventh round: ${G.round14.searched} read, ${G.round14.passed} mapped. `;if(G.round15)t+=`Twelfth round: ${G.round15.searched} checked, ${G.round15.passed} open ones mapped, ${G.round15.paywalled} paywalled ones kept on that list. For molecules, the surface each molecule sits on is noted where the paper says it. `;if(G.round16)t+=`Thirteenth round: ${G.round16.searched} read, ${G.round16.passed} mapped. `;t+=`Papers added on 13 Dec 2026 carry a “new” mark.`;$('#round5').textContent=t;}
+ $('#labtable').innerHTML=LABS.map(L=>`<tr><td><span class="lab ${LCLS(L)}">${esc(L)}</span></td><td>${esc(LMEAN[L])}</td></tr>`).join('');
+ $('#foot').innerHTML=`<p>MoS₂ Structure → Property Atlas · data updated ${esc(G.updated)} · ${P.length} papers.</p><p>Built by Shasha Guo (Cornell University). Papers were read and mapped with AI help, and every link is labelled by its evidence.</p><p>Paper maps were made with an AI model before publishing and are stored as plain data. No AI model runs on this site.</p>`;
+}
+
+function drawNext(){
+ const byRow=G.rows.map(r=>({r,ps:PEND.filter(x=>x.row==r.n)})).filter(x=>x.ps.length);
+ $('#nextlead').textContent=`${PEND.length} more papers pass the limits from their abstracts but are paywalled, so they wait for their PDFs. Most are from 2020 to 2026, and each has a DOI link. With them the grid will hold about ${P.length+PEND.length} papers.`;
+ $('#nextbox').innerHTML=byRow.map(({r,ps})=>`<div><h3>${esc(r.name)}</h3><ul class="plain small">${ps.map(x=>`<li>${esc(x.ref)}${x.doi?` <a href="https://doi.org/${encodeURI(x.doi)}">DOI</a>`:''}</li>`).join('')}</ul></div>`).join('');
+}
+async function ownerNext(){try{
+ if(!(window.claude&&typeof window.claude.use==='function'))return;
+ const u=await window.claude.use('user');if(!u||!(await u.isOwner()))return;
+ const db=await window.claude.use('db');if(!db)return;
+ const snap=await db.doc('private/pending').get();if(!snap.exists)return;
+ const d=snap.data();PEND=Array.isArray(d.items)?d.items:[];if(!G)return;
+ drawNext();$('#next').hidden=false;$('#navnext').hidden=false;
+}catch(err){console.warn('Coming next not shown',err);}}
+
+function drawTable(){
+ const q=$('#q').value.trim().toLowerCase();
+ const ps=P.filter(p=>!q||[p.first_author,p.title,p.short_title,p.handles,p.journal,String(p.year)].join(' ').toLowerCase().includes(q));
+ $('#pcount').textContent=`${ps.length} of ${P.length} papers. Select a row to open its map.`;
+ $('#ptable tbody').innerHTML=ps.map(p=>`<tr data-id="${esc(p.id)}" tabindex="0"><td><b>${esc(p.first_author)} ${esc(p.year)}</b><br><span class="small muted">${esc(p.journal)}</span></td><td>${esc(p.short_title)} ${p.checked?'<span class="chip ok">checked</span>':''}${p.round>=8?' <span class="chip new2">new</span>':''}${p.hers?' <span class="chip ok">Shasha’s</span>':''}${p.borderline?' <span class="chip warn">borderline</span>':''}${p.doi?` <a class="small" href="https://doi.org/${encodeURI(p.doi)}">DOI</a>`:(safeUrl(p.url_read)?` <a class="small" href="${esc(safeUrl(p.url_read))}">preprint</a>`:'')}</td><td class="small">${esc(p.cells.map(c=>G.rows[c.row-1].name+' × '+c.column).join('; '))}</td><td class="small">${esc(p.scale.split(/[;(]/)[0].trim())}</td></tr>`).join('');
+}
+function openPaper(id){
+ const p=P.find(x=>x.id===id);if(!p)return;
+ $('#ovc').innerHTML=`<div style="padding:0 16px"><h3>${esc(p.first_author)} ${esc(p.year)} · ${esc(p.short_title)}</h3><div class="pmeta" style="margin-top:6px">${esc(p.journal)} ${chips(p)}</div></div>`+paperBody(p,null,$('#fLab').value)+paperEffects(p.id);
+ $('#ov').classList.add('show');$('#ovx').focus();
+}
+function closeOv(){$('#ov').classList.remove('show');}
+
+function route(){
+ const m=location.hash.match(/^#cell-([1-5]-(conductivity|catalysis|adsorption))$/);
+ if(m){drawDetail(m[1],true);return;}
+ const s=location.hash.match(/^#s-([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/);
+ if(s){const n=nameFromSlug(s[1]);if(n)drawProfile(n,s[2]||null,true);}
+}
+
+
+/* ===== structure -> property ===== */
+let E=[],curS=null;
+const FAM={1:'Strain',2:'Dopants and single atoms',3:'Point and line defects',4:'Phase',6:'Molecules on the surface',5:'Support, gate and environment'};
+const FAMORD={1:1,2:2,3:3,4:4,6:5,5:6};
+const PGROUPS=['Electrical','Hydrogen','Adsorption','Other'];
+const KEYCOLS=[
+ ['Conductivity','Conductivity','','Electrical'],
+ ['Carrier mobility','Mobility','','Electrical'],
+ ['Carrier density and doping type','Electrons','↑ = more n-type','Electrical'],
+ ['Contacts and barriers','Contacts','resistance','Electrical'],
+ ['Hydrogen adsorption','H adsorption','↑ = binds H more','Hydrogen'],
+ ['HER activity','HER activity','↑ = more active','Hydrogen'],
+ ['Tafel slope','Tafel slope','','Hydrogen'],
+ ['Gas adsorption and sensing','Gas uptake','and sensing','Adsorption'],
+ ['Molecule binding','Molecule binding','','Adsorption'],
+ ['Optical response','PL and optics','','Other']];
+const KEYSET=new Set(KEYCOLS.map(k=>k[0]));
+const DIRMEAN={
+ 'Carrier density and doping type':{up:'more n-type (more electrons)',down:'toward p-type (fewer electrons)'},
+ 'Hydrogen adsorption':{up:'binds H more strongly',down:'binds H more weakly'},
+ 'HER activity':{up:'more active',down:'less active'},
+ 'Tafel slope':{up:'higher (slower kinetics)',down:'lower (faster kinetics)'},
+ 'Contacts and barriers':{up:'higher resistance or barrier',down:'lower resistance or barrier'},
+ 'Charge-transfer resistance':{up:'higher',down:'lower'}};
+const GLY={up:'↑',down:'↓','no change':'=',depends:'±',changes:'~',unclear:'?',mixed:'⇅'};
+const DWORD={up:'up',down:'down','no change':'no change',depends:'depends on conditions',changes:'changes in kind',unclear:'direction unclear',mixed:'papers disagree'};
+const RANK={Measured:0,'Follows from physics':1,Correlated:2,Calculated:3,Assumed:4};
+const slug=t=>String(t).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const pById=id=>P.find(p=>p.id===id);
+function mf(){return{fam:$('#mFam').value,lab:$('#mLab').value,scale:$('#mScale').value};}
+function passE(e,f){
+ if(f.fam&&String(e.family)!==f.fam)return false;
+ if(f.lab==='noassu'&&e.label==='Assumed')return false;
+ if(f.lab==='meas'&&e.label!=='Measured')return false;
+ if(f.scale){const k=scaleKey(e.scale);if(!k[f.scale])return false;}
+ return true;}
+function summ(es){
+ const solid=es.filter(e=>e.label!=='Assumed'),use=solid.length?solid:es;
+ const ds=new Set(use.map(e=>e.dir));let d;
+ if(ds.has('up')&&ds.has('down'))d='mixed';
+ else d=['up','down','changes','depends','no change','unclear'].find(x=>ds.has(x));
+ const best=es.map(e=>e.label).sort((a,b)=>RANK[a]-RANK[b])[0];
+ return{dir:d,best,assuOnly:!solid.length,papers:new Set(es.map(e=>e.paper)).size};}
+function structures(f){
+ const m=new Map();
+ for(const e of E){if(!passE(e,f))continue;if(!m.has(e.structure))m.set(e.structure,{name:e.structure,family:e.family,es:[]});m.get(e.structure).es.push(e);}
+ return [...m.values()].sort((a,b)=>FAMORD[a.family]-FAMORD[b.family]||new Set(b.es.map(e=>e.paper)).size-new Set(a.es.map(e=>e.paper)).size||a.name.localeCompare(b.name));}
+function dirText(prop,d){return (DIRMEAN[prop]&&DIRMEAN[prop][d])||DWORD[d];}
+function drawMap(){
+ const f=mf(),S=structures(f);
+ let h='<thead><tr class="grp"><th class="sh"></th>';
+ const gspan={};KEYCOLS.forEach(k=>gspan[k[3]]=(gspan[k[3]]||0)+1);
+ for(const g of ['Electrical','Hydrogen','Adsorption','Other'])h+=`<th colspan="${gspan[g]}">${esc(g)}</th>`;
+ h+='<th></th></tr><tr><th class="sh">Structural change</th>'+KEYCOLS.map(k=>`<th>${esc(k[1])}${k[2]?`<small>${esc(k[2])}</small>`:''}</th>`).join('')+'<th>Other<small>properties</small></th></tr></thead><tbody>';
+ let fam=0;
+ for(const s of S){
+  if(s.family!==fam){fam=s.family;h+=`<tr class="fam"><th colspan="${KEYCOLS.length+2}">${esc(FAM[fam])}</th></tr>`;}
+  const np=new Set(s.es.map(e=>e.paper)).size,sk=slug(s.name);
+  h+=`<tr><th class="sh"><button type="button" class="sbtn${curS===s.name?' on':''}" data-s="${esc(sk)}">${esc(s.name)} <small>· ${np} paper${np>1?'s':''}</small></button></th>`;
+  for(const k of KEYCOLS){
+   const es=s.es.filter(e=>e.property===k[0]);
+   if(!es.length){h+=`<td><span class="nodata" title="No paper here">·</span></td>`;continue;}
+   const m=summ(es);
+   const tip=`${s.name} → ${k[0]}: ${dirText(k[0],m.dir)}. ${m.papers} paper${m.papers>1?'s':''}, best evidence ${m.best}.`;
+   h+=`<td><button type="button" class="ec ${m.assuOnly?'assu-only':LCLS(m.best)}${m.dir==='mixed'?' dis':''}" data-e="${esc(sk)}/${esc(slug(k[0]))}" title="${esc(tip)}" aria-label="${esc(tip)}">${GLY[m.dir]}<small>${m.papers}</small></button></td>`;}
+  const other=new Set(s.es.filter(e=>!KEYSET.has(e.property)).map(e=>e.property)).size;
+  h+=`<td>${other?`<button type="button" class="btn" style="min-height:40px;padding:6px 10px" data-s="${esc(sk)}" aria-label="${other} other properties for ${esc(s.name)}">+${other}</button>`:'<span class="nodata">·</span>'}</td></tr>`;}
+ $('#smap').innerHTML=h+'</tbody>';
+ const nE=E.filter(e=>passE(e,f)).length;
+ $('#maplead').textContent=`${S.length} structural changes, ${nE} structure → property links, from ${P.length} papers. Each square says which way a property moves and how strong the best evidence is. Pick a structure, or a square, to see every property it changes and the papers behind it.`;
+ if(curS&&!S.some(s=>s.name===curS))curS=null;
+ drawProfile(curS||(S[0]&&S[0].name),null,false);
+ syncFam(f.fam);}
+function famRow(f){return Number(f)<=4?Number(f):5;}
+function syncFam(f){
+ document.querySelectorAll('[data-hf]').forEach(b=>{const on=b.dataset.hf===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+ const box=$('#fampanel');
+ if(!f){box.hidden=true;box.innerHTML='';return;}
+ const es=E.filter(e=>String(e.family)===f),meas=es.filter(e=>e.label==='Measured');
+ const np=new Set(es.map(e=>e.paper)).size,nm=new Set(meas.map(e=>e.paper)).size;
+ const byS=new Map();for(const e of es){if(!byS.has(e.structure))byS.set(e.structure,new Set());byS.get(e.structure).add(e.paper);}
+ const structs=[...byS.entries()].sort((a,b)=>b[1].size-a[1].size||a[0].localeCompare(b[0]));
+ const pairs=new Map();
+ for(const e of meas){const k=e.structure+'\u0001'+e.property;if(!pairs.has(k))pairs.set(k,{s:e.structure,p:e.property,all:new Set(),d:{}});const x=pairs.get(k);x.all.add(e.paper);if(['up','down','changes','no change'].includes(e.dir))(x.d[e.dir]=x.d[e.dir]||new Set()).add(e.paper);}
+ const top=[...pairs.values()].filter(x=>Object.keys(x.d).length).map(x=>{const [d,ps]=Object.entries(x.d).sort((a,b)=>b[1].size-a[1].size)[0];return{...x,dir:d,n:ps.size,tot:x.all.size};})
+  .sort((a,b)=>b.n-a.n||b.tot-a.tot).slice(0,4);
+ const unmeas=KEYCOLS.filter(k=>!meas.some(e=>e.property===k[0])).map(k=>k[1]);
+ const gaps=(G.gaps||[]).filter(x=>Number(String(x.cell).split('-')[0])===famRow(f)&&!(f==='6'&&/^Gate/.test(x.title)));
+ let h=`<h3>${esc(FAM[f])}</h3><p>${np} paper${np>1?'s':''} and ${structs.length} structural change${structs.length>1?'s':''}. ${nm} of the papers measured at least one link.</p>`;
+ if(top.length)h+=`<h4>Strongest measured links</h4><ul>`+top.map(x=>`<li><button type="button" class="hl" data-e="${esc(slug(x.s))}/${esc(slug(x.p))}">${esc(x.s)} → ${esc(x.p)}</button>: ${GLY[x.dir]} ${esc(dirText(x.p,x.dir))}, in ${x.n} of ${x.tot} paper${x.tot>1?'s':''} that measured it</li>`).join('')+'</ul>';
+ if(gaps.length||unmeas.length){h+=`<h4>Gaps</h4><ul>`;
+  for(const x of gaps)h+=`<li><button type="button" class="hl" data-k="${esc(x.cell)}">${esc(x.title)}</button></li>`;
+  if(unmeas.length)h+=`<li>Not yet measured for any structure in this family: ${esc(unmeas.join(', '))}.</li>`;
+  h+='</ul>';}
+ h+=`<h4>Structural changes</h4><div class="hchips">`+structs.map(([n,ps])=>`<button type="button" data-s="${esc(slug(n))}">${esc(n)} · ${ps.size}</button>`).join('')+'</div>';
+ h+=`<div class="prow"><button type="button" class="hbtn" data-go="map">See them in the map</button><button type="button" class="hbtn q" data-hfclear="1">Show all families</button></div>`;
+ box.innerHTML=h;box.hidden=false;}
+let DLNS=null;
+(async()=>{try{if(window.claude&&typeof window.claude.use==='function')DLNS=await window.claude.use('downloads');}catch(err){DLNS=null;}})();
+async function getFile(u,fn){
+ const msg=$('#dlmsg');msg.textContent='Preparing '+fn+'…';
+ let text;try{const r=await fetch(u);if(!r.ok)throw new Error(u);text=await r.text();}catch(err){msg.textContent='The file could not be loaded. Please reload the page.';return;}
+ if(DLNS){try{await DLNS.save({filename:fn,data:text});msg.textContent=fn+' was handed to your browser.';$('#dlfall').hidden=true;return;}
+  catch(err){if(err&&err.code==='declined'){msg.textContent='Not saved.';return;}if(err&&err.code==='rate_limited'){msg.textContent='Another save is still open. Please try again in a moment.';return;}}}
+ if(window.top===window){try{const type=fn.endsWith('.csv')?'text/csv':'application/json';const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);msg.textContent=fn+' was downloaded.';$('#dlfall').hidden=true;return;}catch(err){}}
+ $('#dltext').value=text;$('#dlfall').hidden=false;
+ msg.textContent='Saving files is not possible in this view, so '+fn+' is shown below. Select all, copy, and paste it into a new file with that name.';}
+function famFit(n){const fe=E.find(e=>e.structure===n),f=$('#mFam').value;if(fe&&f&&String(fe.family)!==f){$('#mFam').value='';drawMap();}}
+function pickFam(f){const cur=$('#mFam').value;$('#mFam').value=(cur===f?'':f);curS=null;drawMap();}
+function keyFindings(){
+ const out=[];
+ const m=new Map();
+ for(const e of E){if(e.label!=='Measured'||!['up','down'].includes(e.dir))continue;const k=e.structure+'\u0001'+e.property+'\u0001'+e.dir;if(!m.has(k))m.set(k,new Set());m.get(k).add(e.paper);}
+ const best=[...m.entries()].sort((a,b)=>b[1].size-a[1].size)[0];
+ if(best){const [S1,P1,D1]=best[0].split('\u0001');out.push(`<b>Most repeated result:</b> <button type="button" class="hl" data-e="${esc(slug(S1))}/${esc(slug(P1))}">${esc(S1)} → ${esc(P1.toLowerCase())}</button> goes ${D1} in ${best[1].size} papers that measured it.`);}
+ const f1=E.filter(e=>e.family===1),n1=new Set(f1.map(e=>e.paper)).size,nA=new Set(f1.filter(e=>e.group==='Adsorption'&&e.label==='Measured').map(e=>e.paper)).size;
+ if(n1)out.push(`<b>Clearest gap:</b> strain is in ${n1} papers, but only ${nA} measured <button type="button" class="hl" data-k="1-adsorption">how it changes adsorption</button>.`);
+ const sv=E.filter(e=>e.structure==='S vacancies'&&e.property==='Conductivity'&&e.label==='Measured');
+ const u=new Set(sv.filter(e=>e.dir==='up').map(e=>e.paper)).size,d=new Set(sv.filter(e=>e.dir==='down').map(e=>e.paper)).size;
+ if(u&&d)out.push(`<b>Open question:</b> papers disagree on <button type="button" class="hl" data-e="s-vacancies/conductivity">S vacancies and conductivity</button>. ${u} measured a rise and ${d} a fall.`);
+ if(out.length){$('#keyfl').innerHTML=out.map(x=>`<li>${x}</li>`).join('');$('#keyf').hidden=false;}}
+function dataBlock(){
+ const v=G.version?`Version ${G.version}, ${G.version_date}`:`Data updated ${G.updated}`;
+ $('#verline').textContent=`${v}. ${P.length} papers and ${E.length} structure → property links. Download them to sort, filter or reuse.`;
+ $('#cite').textContent=`Shasha Guo. MoS₂ Structure → Property Atlas${G.version?`, version ${G.version}`:''} (${G.version_date||G.updated}). Cornell University. A labelled map of ${P.length} papers and ${E.length} structure → property links for the MoS₂ basal plane. https://mos2atlas.org`;}
+function drawProfile(name,focusProp,scroll){
+ const f=mf(),es=E.filter(e=>e.structure===name&&passE(e,f));
+ if(!name||!es.length){$('#profile').innerHTML='';return;}
+ curS=name;
+ document.querySelectorAll('.sbtn').forEach(b=>b.classList.toggle('on',b.dataset.s===slug(name)));
+ const np=new Set(es.map(e=>e.paper)),props=[...new Set(es.map(e=>e.property))];
+ const nMeas=es.filter(e=>e.label==='Measured').length;
+ const conf=[...new Set(es.map(e=>e.confound).filter(Boolean))];
+ const key=KEYCOLS.filter(k=>{const x=es.filter(e=>e.property===k[0]);return !x.some(e=>e.label==='Measured');}).map(k=>k[0]);
+ let h=`<div class="phead"><span class="ptag">${esc(FAM[es[0].family])}</span><h3>${esc(name)}</h3>
+  <p>Changes ${props.length} propert${props.length>1?'ies':'y'} in ${np.size} paper${np.size>1?'s':''}. ${nMeas} of ${es.length} links are measured.${conf.length?` Something else changed at the same time in some papers: ${esc(conf.join(', '))}.`:''}</p></div><div class="pgroups">`;
+ for(const g of PGROUPS){
+  const gp=props.filter(p=>es.find(e=>e.property===p).group===g);if(!gp.length)continue;
+  gp.sort((a,b)=>(KEYSET.has(b)-KEYSET.has(a))||es.filter(e=>e.property===b).length-es.filter(e=>e.property===a).length);
+  h+=`<div class="pgroup"><h4>${esc(g)}</h4>`;
+  for(const p of gp){
+   const pe=es.filter(e=>e.property===p).sort((a,b)=>RANK[a.label]-RANK[b.label]),m=summ(pe);
+   const lc=LABS.map(L=>{const n=pe.filter(e=>e.label===L).length;return n?`<span class="lab ${LCLS(L)}" title="${esc(L)}">${esc(L.split(' ')[0])} ${n}</span>`:''}).join('');
+   const tg=[...new Set(pe.map(e=>e.target).filter(Boolean))];
+   h+=`<details class="prop" id="pr-${esc(slug(p))}"${focusProp===slug(p)?' open':''}><summary><span class="big" aria-hidden="true">${GLY[m.dir]}</span><span class="pname">${esc(p)}${tg.length?` <span class="muted small">(${esc(tg.join(', '))})</span>`:''}<small>${esc(dirText(p,m.dir))} · ${m.papers} paper${m.papers>1?'s':''}${m.assuOnly?' · only assumed so far':''}</small></span><span class="lcount">${lc}</span></summary>
+   <div class="etab scroll"><table class="stack"><thead><tr><th>Paper</th><th>Change</th><th>Label</th><th>Note</th></tr></thead><tbody>`+
+   pe.map(e=>{const q=pById(e.paper);return `<tr><td><button type="button" class="pbtn" data-p="${esc(e.paper)}">${esc(q?q.first_author+' '+q.year:e.paper)}</button>${e.new?' <span class="chip new2">new</span>':''}<br><span class="small muted">${esc(e.scale||'')}</span></td><td><b>${GLY[e.dir]} ${esc(dirText(p,e.dir))}</b>${e.value?`<br><span class="small">${esc(e.value)}</span>`:''}</td><td><span class="lab ${LCLS(e.label)}">${esc(e.label)}</span>${e.how?` <span class="small muted">${esc(e.how)}</span>`:''}</td><td class="small">${esc(e.note)}${e.base?`<br><span class="muted">Sits on: ${esc(e.base)}</span>`:''}${e.confound?`<br><span class="muted">Also changed: ${esc(e.confound)}</span>`:''}</td></tr>`}).join('')+
+   `</tbody></table></div></details>`;}
+  h+='</div>';}
+ h+='</div>';
+ if(key.length)h+=`<div class="missing"><b>Not yet measured for ${esc(name)} in these papers</b><span class="muted">${esc(key.join(' · '))}</span></div>`;
+ $('#profile').innerHTML=h;
+ if(focusProp){const d=document.getElementById('pr-'+focusProp);if(d){d.open=true;d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),1600);if(scroll)d.scrollIntoView({behavior:'smooth',block:'center'});}}
+ else if(scroll)$('#profile').scrollIntoView({behavior:'smooth',block:'start'});}
+function nameFromSlug(sk){const e=E.find(x=>slug(x.structure)===sk);return e&&e.structure;}
+function paperEffects(id){
+ const es=E.filter(e=>e.paper===id);if(!es.length)return '';
+ return `<div class="pbody" style="padding-top:0"><h4 style="margin:6px 0">Structure → property links from this paper</h4><ul class="plain">`+
+  es.map(e=>`<li><b>${esc(e.structure)}</b> → ${esc(e.property)}: ${GLY[e.dir]} ${esc(dirText(e.property,e.dir))} <span class="lab ${LCLS(e.label)}">${esc(e.label)}</span></li>`).join('')+'</ul></div>';}
+function initMap(){
+ $('#mFam').innerHTML+=Object.entries(FAM).sort((a,b)=>FAMORD[a[0]]-FAMORD[b[0]]).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
+ $('#glyphs').innerHTML=Object.entries({up:'goes up',down:'goes down',mixed:'papers disagree','no change':'no change',depends:'depends on conditions',changes:'changes in kind (for example band to hopping transport)','unclear':'direction not given'}).map(([k,v])=>`<span><b>${GLY[k]}</b>${esc(v)}</span>`).join('')+
+  LABS.map(L=>`<span><i class="dot" style="background:var(${LVAR[L]})"></i>Best link ${esc(L.toLowerCase())}</span>`).join('')+'<span><i class="dot" style="border:2px dashed var(--assu)"></i>Only assumed so far</span><span>Number = papers</span>';
+ ['mFam','mLab','mScale'].forEach(id=>$('#'+id).addEventListener('change',drawMap));
+ $('#mReset').addEventListener('click',()=>{['mFam','mLab','mScale'].forEach(id=>$('#'+id).value='');drawMap();});
+ drawMap();}
+
+lattice();
+document.addEventListener('click',e=>{
+ const dl=e.target.closest('[data-dl]');if(dl){getFile(dl.dataset.dl,dl.dataset.fn);return;}
+ const hf=e.target.closest('[data-hf]');if(hf){pickFam(hf.dataset.hf);return;}
+ if(e.target.closest('[data-hfclear]')){$('#mFam').value='';drawMap();return;}
+ if(e.target.closest('[data-go="map"]')){$('#map').scrollIntoView({behavior:'smooth',block:'start'});return;}
+ const sb=e.target.closest('[data-s]');if(sb){const n=nameFromSlug(sb.dataset.s);if(n){famFit(n);history.replaceState(null,'','#s-'+sb.dataset.s);drawProfile(n,null,true);}return;}
+ const eb=e.target.closest('[data-e]');if(eb){const [sk,pk]=eb.dataset.e.split('/');const n=nameFromSlug(sk);if(n){famFit(n);history.replaceState(null,'','#s-'+sk+'/'+pk);document.querySelectorAll('.ec.on').forEach(x=>x.classList.remove('on'));eb.classList.add('on');drawProfile(n,pk,true);}return;}
+ const pb=e.target.closest('[data-p]');if(pb){openPaper(pb.dataset.p);return;}
+ const b=e.target.closest('[data-k]');if(b){drawDetail(b.dataset.k,true);return;}
+ const t=e.target.closest('#ptable tr[data-id]');if(t){openPaper(t.dataset.id);return;}
+ if(e.target.id==='ov'||e.target.id==='ovx')closeOv();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeOv();
+ if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.hsec')){e.preventDefault();pickFam(e.target.closest('.hsec').dataset.hf);return;}
+ if(e.key==='Enter'){const t=e.target.closest&&e.target.closest('#ptable tr[data-id]');if(t)openPaper(t.dataset.id);}
+});
+['fRow','fCol','fLab','fScale','fBord'].forEach(id=>$('#'+id).addEventListener('change',drawGrid));
+$('#fReset').addEventListener('click',()=>{['fRow','fCol','fLab','fScale'].forEach(id=>$('#'+id).value='');$('#fBord').checked=true;drawGrid();});
+$('#q').addEventListener('input',drawTable);
+window.addEventListener('hashchange',route);
+
+Promise.all(['data/papers.json','data/grid.json','data/effects.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json();})))
+.then(([p,g,ef])=>{P=p;G=g;E=ef;curS='Pt single atoms';drawStatic();
+ const nS=new Set(E.map(e=>e.structure)).size,nPr=new Set(E.map(e=>e.property)).size;
+ $('#figs').innerHTML=[[nS,'structural changes','teal'],[nPr,'properties',''],[E.length,'structure → property links',''],[P.length,'papers','']].map(([n,t,c])=>`<div class="fig ${c}"><b>${n}</b><span>${t}</span></div>`).join('');
+ $('#famchips').innerHTML=Object.entries(FAM).sort((a,b)=>FAMORD[a[0]]-FAMORD[b[0]]).map(([k,v])=>`<button type="button" data-hf="${k}" aria-pressed="false">${esc(v)}</button>`).join('');
+ initMap();keyFindings();dataBlock();ownerNext();drawGrid();drawTable();route();if(!cur)drawDetail('1-adsorption',false,true);})
+.catch(err=>{$('#gridlead').textContent=$('#maplead').textContent='The paper data could not be loaded. Please reload the page.';console.error(err);});
+}
+</script>
+</body>
+</html>
