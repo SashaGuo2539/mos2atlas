@@ -414,8 +414,8 @@ function lattice(){
  // vertices: k=0 top, 1 top-right, 2 bottom-right, 3 bottom, 4 bottom-left, 5 top-left. wedge between vtx(k) and vtx(k+1) faces mid angle -60+60k
  let o=`<defs><radialGradient id="bg1" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#26313a"/><stop offset="1" stop-color="#161c21"/></radialGradient><radialGradient id="bub" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff7a45" stop-opacity=".32"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient><filter id="glow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#3a4652"/><path d="M0 0V8" stroke="#55636f" stroke-width="2"/></pattern><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`;
  o+=`<rect width="760" height="480" rx="16" fill="url(#bg1)"/>`;
- // 6 support: a substrate slab under the left wedge, shifted down
- o+=`<polygon points="${wedge(3,30,-10,12)}" fill="url(#hatch)" opacity=".95"/>`;
+ // 6 support: a substrate slab under the left wedge (family 6), shifted down
+ o+=`<polygon points="${wedge(4,30,-6,12)}" fill="url(#hatch)" opacity=".95"/>`;
  // 4 phase: teal tint on the bottom-right wedge
  o+=`<polygon points="${wedge(1,30)}" fill="#00A896" opacity=".2"/>`;
  o+=`<circle cx="${bub[0]}" cy="${bub[1]}" r="${RB+8}" fill="url(#bub)"/>`;
