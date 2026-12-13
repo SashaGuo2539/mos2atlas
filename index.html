@@ -416,8 +416,8 @@ function lattice(){
  o+=`<rect width="760" height="480" rx="16" fill="url(#bg1)"/>`;
  // 6 support: a substrate slab under the left wedge (family 6), filling that whole part
  o+=`<polygon points="${cx},${cy} ${vtx(4).join(",")} ${vtx(5).join(",")}" fill="url(#hatch)" opacity=".95"/>`;
- // 4 phase: teal tint on the bottom-right wedge
- o+=`<polygon points="${wedge(1,30)}" fill="#00A896" opacity=".2"/>`;
+ // 4 phase: teal tint filling the bottom-right part (family 4)
+ o+=`<polygon points="${cx},${cy} ${vtx(2).join(",")} ${vtx(3).join(",")}" fill="#00A896" opacity=".2"/>`;
  o+=`<circle cx="${bub[0]}" cy="${bub[1]}" r="${RB+8}" fill="url(#bub)"/>`;
  // bonds
  for(const [x,y] of mo){const A=W([x,y]);for(const [dx,dy] of [[a/2,h/3],[-a/2,h/3],[0,-2*h/3]]){if(!inHex(x+dx,y+dy))continue;const B=W([x+dx,y+dy]);const st=Math.hypot(B[0]-A[0],B[1]-A[1])/BL-1;
