@@ -102,16 +102,16 @@ round 10,map_S,exact title of Niu 2024,"Crossref, aminer, core.ac.uk record of L
 round 10,map_S,strained monolayer MoS2 SECCM HER wrinkles bubbles,Deng X. 2025 (excluded); an NTU record that looks like the author's own JACS 2024 paper (excluded by rule).
 round 10,map_S,arXiv tensile strain monolayer MoS2 transistor mobility thermal mismatch,"Datye, Jaikissoon (excluded); Chai 2017 Sci. Rep. (PASS); Plechinger 2015 arXiv 1509.09118 (fail)."
 round 10,map_S,strain monolayer MoS2 gas sensor NO2 flexible,"3 NSF-PAR rGO/MoS2 composite sensors (fail, seen before); Xu M. 2021 iScience (failed before); Kou 2014 (DFT)."
-round 10,map_T,Wang 2026 Commun. Mater. Nb doping (lead),"nature.com HTML and PDF refused (client_error); Europe PMC rate-limited twice. Crossref record read (title, authors, CC BY-NC-ND). Not mapped; put in pending_T.json for a supplied PDF."
-round 10,map_T,"arXiv monolayer MoS2 substitutional doping FET W, Mn, Ta","only already-mapped or excluded papers (Li S. 2021, Pak 2022, Zhang J. 2021 pending)."
-round 10,map_T,Re-doped monolayer MoS2 HER microcell,"Yang S.-Z. 2018 (OSTI did not answer; pending), Luo 2020 and Zhou Y. 2020 (excluded)."
+round 10,map_T,Wang 2026 Commun. Mater. Nb doping (lead),"nature.com HTML and PDF refused (client_error); Europe PMC rate-limited twice. Crossref record read (title, authors, CC BY-NC-ND). Not mapped (no open full text)."
+round 10,map_T,"arXiv monolayer MoS2 substitutional doping FET W, Mn, Ta","only already-mapped or excluded papers (Li S. 2021, Pak 2022, Zhang J. 2021 not mapped)."
+round 10,map_T,Re-doped monolayer MoS2 HER microcell,"Yang S.-Z. 2018 (OSTI did not answer; not mapped), Luo 2020 and Zhou Y. 2020 (excluded)."
 round 10,map_T,N-doped monolayer MoS2 remote N2 plasma,"Azcatl 2016 (pass, borderline), He H. 2026 iScience (pass), Pierucci 2017 hydrogenation (pass)."
 round 10,map_T,Nb-doped monolayer MoS2 gas sensor,"Ramaraj 2022 (excluded), Azizi 2020 (fail), Vuong 2026 (DFT only)."
 round 10,map_T,V-doped monolayer MoS2 HER microcell,"Agyapong-Fordjour 2021, Luo 2020 (excluded), Sun X. 2014 (fail)."
 round 10,map_T,Mn-doped monolayer MoS2 transport,Zhang K. 2015 Nano Lett. (PL and XPS only; fail).
 round 10,map_T,Mo1-xWxS2 alloy FET,"Wang Z. 2016 Sci. Rep. (no property), Chandrasekar arXiv (calc only)."
 round 10,map_T,Co-doped monolayer MoS2 NO2 sensing,composites and reviews only.
-round 10,map_T,Reference list of Kim S. 2026 Nanoscale counter-doping review (CC BY-NC),"Suh 2018 Nat. Commun. (fail). Other leads named there (Ta-doped 1L MoS2, Li M. 2022 J. Mater. Chem. C 10, 7662; Re-doped 1L MoS2, Zhang K. 2018 Adv. Funct. Mater. 28, 1706950; V-doped 1L MoS2, Zhang L. 2022 Adv. Funct. Mater. 32, 2204760; Tang L. 2021 Adv. Funct. Mater. 31, 2006941) could not be opened or DOI-checked without search; not listed as pending."
+round 10,map_T,Reference list of Kim S. 2026 Nanoscale counter-doping review (CC BY-NC),"Suh 2018 Nat. Commun. (fail). Other leads named there (Ta-doped 1L MoS2, Li M. 2022 J. Mater. Chem. C 10, 7662; Re-doped 1L MoS2, Zhang K. 2018 Adv. Funct. Mater. 28, 1706950; V-doped 1L MoS2, Zhang L. 2022 Adv. Funct. Mater. 32, 2204760; Tang L. 2021 Adv. Funct. Mater. 31, 2006941) could not be opened or DOI-checked without search; not listed as not mapped."
 round 10,map_U,monolayer MoS2 metal adatoms deposited in situ transport FET doping vacuum,"mostly contact papers (English 2016, Rahman 2024), no adatom-on-channel study."
 round 10,map_U,Pt single atoms monolayer MoS2 HER microcell single flake,"Luo 2020 (excluded), Li H. 2018 Pt on 1L MoS2 (TEM + DFT only), Li Y. 2026 arXiv SAC library (fail)."
 round 10,map_U,K / Cs adsorption single-layer MoS2 ARPES,"Sant 2020 (PASS), Watson 2024 (bulk), Eknapakul 2014 (bulk), Khestanova 2023 (found later, PASS)."
@@ -128,30 +128,30 @@ round 10,map_W,monolayer MoS2 mirror twin boundary HER on-chip microcell,"only p
 round 10,map_W,"polycrystalline monolayer MoS2 grain size, mobility, grain boundary density","Chen C. 2024 JVSTA (PASS), Islam 2019 Nanotechnology (fail), Ly 2016 (mapped), Kumar 2021 ACS ANM (abstract only, DOI not seen), Mun 2016 Sci. Rep. (fail)."
 round 10,map_W,laser-induced 2H,"1T monolayer MoS2 transistor contact -> Yamaguchi arXiv 1412.5532 (PASS, borderline), Kappera 2014 Nat. Mater. and Papadopoulos 2018 (mapped), Parzinger npj 2D (fail)."
 round 10,map_W,MTB monolayer MoS2 FET conductance MBE,"Du L. 2016 Crystals (PASS), Dumcenco 2015 ACS Nano (PASS), Deng B. 2025, van der Zande, Murray (mapped)."
-round 10,map_W,grain boundaries monolayer MoS2 c-AFM KPFM,"Giannazzo 2019 pssr (paywalled, pending), Liu X. 2016 (mapped)."
-round 10,map_W,nanopores monolayer MoS2 HER e-beam drilled edges,"Su 2018 ACS AMI (paywalled, pending), Zhao X. 2018 Nano Lett (lab web page only, pending), Bala 2022 JPCC (abstract only), Florindo 2023 (mapped), Polyakov 2024 (failed before)."
-round 10,map_W,Three further searches (1T patterned in-plane HER microcell; Li intercalation monolayer in situ conductance; grain boundaries NO2 sensing) were refused: search budget used up.,
+round 10,map_W,grain boundaries monolayer MoS2 c-AFM KPFM,"Giannazzo 2019 pssr (paywalled, not mapped), Liu X. 2016 (mapped)."
+round 10,map_W,nanopores monolayer MoS2 HER e-beam drilled edges,"Su 2018 ACS AMI (paywalled, not mapped), Zhao X. 2018 Nano Lett (lab web page only, not mapped), Bala 2022 JPCC (abstract only), Florindo 2023 (mapped), Polyakov 2024 (failed before)."
+round 10,map_W,Three further searches (1T patterned in-plane HER microcell; Li intercalation monolayer in situ conductance; grain boundaries NO2 sensing) were refused: search limit reached.,
 round 10,map_W,"Found through a DOI check: Kappera 2014 APL Mater. (CC BY, PASS).",
 round 10,map_X,"monolayer MoS2 self-gating electrocatalysis hydrogen evolution conductance electrochemical potential arXiv"": gave Wu 2019 SIGMA (Stanford PDF), He 2019 self-gating (NTU repository), Liu X. 2019 electrolyte gating (catalogue record), Wang Y. 2019 and Wang Z. 2023 (already mapped).",
 round 10,map_X,"monolayer MoS2 field-effect transistor hBN substrate versus SiO2 mobility comparison open access"": gave Chan 2013 Nanoscale, Chen S. 2021 tip cleaning (NIMS), Cao 2024 SAMs, Pradhan 2013, Yu Z. 2017 review, Cui 2015 (failed earlier).",
 round 10,map_X,"Costanzo gate-induced superconductivity atomically thin MoS2 monolayer ionic liquid arXiv"": gave Costanzo 2016 and Fu 2017.",
-round 10,map_X,"Search budget then used up. Fetched by known arXiv id: 1212.6292 (Bao 2013), 1311.3869 (Buscema 2014); Sercombe 2013 (Sci. Rep.).",
+round 10,map_X,"Search limit then reached. Fetched by known arXiv id: 1212.6292 (Bao 2013), 1311.3869 (Buscema 2014); Sercombe 2013 (Sci. Rep.).",
 round 10,map_Z,monolayer MoS2 FET NH3 threshold arXiv,"Ahn 2017, Shimazu 2016, Urban (all mapped); Wani 2024, Kim S. 2020 (failed before); Doherty 2020 (failed before)."
-round 10,map_Z,monolayer MoS2 humidity transistor open access,Shimazu (mapped); Yang H. 2020 humidity few-layer (group-page copy only -> pending).
+round 10,map_Z,monolayer MoS2 humidity transistor open access,Shimazu (mapped); Yang H. 2020 humidity few-layer (group-page copy only -> not mapped).
 round 10,map_Z,monolayer MoS2 ambient ageing oxidation,"Chamlagain 2021 (14 nm, fail), Tumino 2021 (pass, borderline), Peto 2018 (mapped)."
 round 10,map_Z,single-layer MoS2 H2S,"Shin 2024 MXene/MoS2 (fail), Mallik 2020 arXiv (pass, air vs vacuum), Rezende (mapped)."
 round 10,map_Z,monolayer MoS2 NO2 FET gate,"Cai 2024, Pham 2019 (mapped); WSe2/MoS2 heterojunction (not read, heterojunction)."
-round 10,map_Z,monolayer MoS2 relative humidity PL,"Zhang H. 2020 (WS2, fail); Hou C. 2022 (group-page copy only -> pending)."
+round 10,map_Z,monolayer MoS2 relative humidity PL,"Zhang H. 2020 (WS2, fail); Hou C. 2022 (group-page copy only -> not mapped)."
 round 10,map_Z,liquid-gated monolayer MoS2 pH ion,"Le 2019 (fail), Frontiers Chem. 2019 pH FET (fail), Wu 2025 (mapped)."
 round 10,map_Z,monolayer MoS2 VOC ethanol acetone,Kus 2024 (pass); Yoo 2022 (fail); Pham 2019 Carbon (fail); Sarkar 2019 arXiv (fail).
 round 10,map_Z,Deb 2020 Phys. Rev. Applied O2,arXiv 2003.03544 (pass); Song 2022 Nanomaterials (pass); Wang B. 2020 ACS Omega (fail).
 round 10,map_Z,vacuum vs air humidity hysteresis arXiv,Al Mamun 2024 RSC Adv. (pass).
-round 10,map_Z,KPFM work function water oxygen,"Sovizi 2024 (fail), Curry 2021 (failed before), Lee S.Y. 2016 (pending)."
-round 10,map_Z,microcell HER pH cation,EES Catal. 2023 review (fail); Li G. 2017 JACS (pending); Zhou 2019 Small (mapped).
+round 10,map_Z,KPFM work function water oxygen,"Sovizi 2024 (fail), Curry 2021 (failed before), Lee S.Y. 2016 (not mapped)."
+round 10,map_Z,microcell HER pH cation,EES Catal. 2023 review (fail); Li G. 2017 JACS (not mapped); Zhou 2019 Small (mapped).
 round 10,map_Z,"Reference lists read: Al Mamun 2024 and Song 2022 (gave Tongay 2013, Late 2012, Zhang W. 2013, Gao 2016, Varghese 2015, Gronborg 2019, Jung 2019; DOIs checked on Crossref where listed).",
 round 11,map_AA,strained monolayer MoS2 bubbles wrinkles gas adsorption NO2,"Kou 2014 (DFT), Ramaraj 2022 (excluded), Guo 2019 Sci. Bull. (excluded). No strain x gas experiment."
 round 11,map_AA,monolayer MoS2 tensile strain HER flexible single flake microcell,"only Hasimoto, Nadarajan (excluded) and the Zhou Y. 2021 UW thesis (seen in round 10, not mapped)."
-round 11,map_AA,strain-enhanced chemical reactivity / oxidation at strained regions,"Rouhani 2023 Mater. Des. (strain x oxidation; open but could not load), Ren 2022 (already pending)."
+round 11,map_AA,strain-enhanced chemical reactivity / oxidation at strained regions,"Rouhani 2023 Mater. Des. (strain x oxidation; open but could not load), Ren 2022 (already found, not mapped)."
 round 11,map_AA,arXiv: monolayer MoS2 strain FET mobility bending,"Datye, Yang J.A., Kayal (excluded); Daus 2021 (fail)."
 round 11,map_AA,Gant strain-tunable photodetector,"Gant 2019 (PASS, borderline)."
 round 11,map_AA,John 2020 Schottky barrier strain,John 2020 (PASS); Anvari 2024 arXiv 2403.01708 (DFT only).
@@ -166,8 +166,8 @@ round 11,map_AA,crumpled or wrinkled MoS2 gas sensor,NSF-PAR rGO/MoS2 composites
 round 11,map_AA,"strain KPFM work function, bubble doping","Peto 2019 npj 2D (PASS, borderline); Kwon 2019 (not mapped before)."
 round 11,map_AA,Tsai 2015 gate-tunable piezoresistive strain sensors,"paywalled, listed."
 round 11,map_AA,"Also read: the Nadarajan 2024 and Liu X. 2024 Nat. Commun. reference lists, which gave no new open strain experiment.",
-round 11,map_AB,Ta-doped monolayer MoS2 p-type,"Li M. 2022 J. Mater. Chem. C (abstract only, paywalled -> pending). Das 2025 NSF-PAR (MoSe2/WSe2, failed in round 10)."
-round 11,map_AB,Zhang K. 2018 Re title,"NSF-PAR record 10053214. The purl was unreachable (robots, proxy) -> pending. DOI checked on Crossref."
+round 11,map_AB,Ta-doped monolayer MoS2 p-type,"Li M. 2022 J. Mater. Chem. C (abstract only, paywalled -> not mapped). Das 2025 NSF-PAR (MoSe2/WSe2, failed in round 10)."
+round 11,map_AB,Zhang K. 2018 Re title,"NSF-PAR record 10053214. The purl was unreachable (robots, proxy) -> not mapped. DOI checked on Crossref."
 round 11,map_AB,arXiv Mn-doped monolayer MoS2 FET,nothing new.
 round 11,map_AB,Cr-doped monolayer MoS2 PMC,Duan 2019 (already mapped).
 round 11,map_AB,arXiv substitutional doping monolayer MoS2,"excluded papers only, plus Song B. arXiv 2104.05427 (Nb, layer number not stated; not pursued)."
@@ -175,22 +175,22 @@ round 11,map_AB,Er/Eu/Ce-doped monolayer MoS2,"Meng 2016, Lyu 2019, Heng 2023 (a
 round 11,map_AB,SECCM doped MoS2,"Lau 2018 (excluded), Sun 2019 (excluded)."
 round 11,map_AB,MoS2(1-x)Se2x monolayer alloy FET/HER,"Kiran (failed), Nanoscale 2017 c6nr07240b (abstract only, one composition, no comparison)."
 round 11,map_AB,arXiv V/Mn/Ta/Re monolayer transport,"all excluded, or DFT (Kumawat 2026), or Fe thermal (Easy 2024)."
-round 11,map_AB,PMC/MDPI/nature doped monolayer FET,Rajput 2026 Cu (nature.com refused; already pending with worker AD).
+round 11,map_AB,PMC/MDPI/nature doped monolayer FET,Rajput 2026 Cu (nature.com refused; already found in another search slice; not mapped).
 round 11,map_AB,Zn-doped monolayer MoS2,"Yilmaz 2019, Younan 2023 (failed); Agyapong-Fordjour (excluded)."
 round 11,map_AB,P-doped few-layer MoS2 p-type,Lee 2019 (excluded) only.
-round 11,map_AB,On-chip microcell doped monolayer MoS2,"EES Catal. 2023 review. Its ref. 54, Wang W. 2023 ACS Nano (P-doped basal vs edge microcell), is paywalled -> pending."
+round 11,map_AB,On-chip microcell doped monolayer MoS2,"EES Catal. 2023 review. Its ref. 54, Wang W. 2023 ACS Nano (P-doped basal vs edge microcell), is paywalled -> not mapped."
 round 11,map_AB,SECCM Nb/Re/V/Co doped,"Wang Z. 2023 NSR (excluded), Ritzert 2018 (thick flakes)."
-round 11,map_AB,Doped monolayer MoS2 MDPI/PMC/RSC,"Xu E.Z. 2017 Nanoscale Zn (paywalled -> pending). Kim S.J. 2016 Sci. Rep. Al/Zn (failed in round 5, not retried)."
+round 11,map_AB,Doped monolayer MoS2 MDPI/PMC/RSC,"Xu E.Z. 2017 Nanoscale Zn (paywalled -> not mapped). Kim S.J. 2016 Sci. Rep. Al/Zn (failed in round 5, not retried)."
 round 11,map_AB,Xu E.Z. 2017 open copy,none found (APS abstract only).
-round 11,map_AB,Re-doped monolayer HER open,Yu J. 2023 EES Catal. (failed). Yang S.-Z. 2018 (already pending).
+round 11,map_AB,Re-doped monolayer HER open,"Yu J. 2023 EES Catal. (failed). Yang S.-Z. 2018 (already found, not mapped)."
 round 11,map_AB,"Cl/Br doping monolayer MoS2 (arXiv, PMC, OSTI, NSF-PAR)","**Trung 2020 ACS Omega (pass)**, Bostan arXiv 2507.16574 (failed). The OSTI 2520131 manuscript was unreachable."
 round 11,map_AD,monolayer MoS2 single atom Pt/Pd/Ru microcell HER single flake,"Luo 2020, Lau 2018 (excluded); Li H. 2018 Pt TEM (failed before)."
 round 11,map_AD,Au nanoparticles decorated monolayer MoS2 FET p-doping,"Seravalli 2021 (PASS, borderline); Andleeb 2015 (PTSA, multilayer, not metal); Shi 2013 (failed before); Pak 2022 (excluded)."
 round 11,map_AD,photodeposition Pt/Au/Ag monolayer MoS2 doping,Bhanu 2014 Sci. Rep. (fail); Zhang L. 2023 (failed before); plasmonic Ag papers (optics only).
-round 11,map_AD,ALD Pt single atoms monolayer MoS2 HER,"Pt/graphene, Pt/VS2, Shi 2023 Nature (pending already); nothing new on 1L MoS2."
+round 11,map_AD,ALD Pt single atoms monolayer MoS2 HER,"Pt/graphene, Pt/VS2, Shi 2023 Nature (not mapped already); nothing new on 1L MoS2."
 round 11,map_AD,arXiv metal adatoms/nanoclusters on 1L MoS2 STS/transport,"Hus 2021 (PASS); Chang 2013 (DFT only); Liu H. 2022, Sant 2020 (excluded)."
 round 11,map_AD,SECCM/microcell metal-decorated monolayer,"Polyakov 2024 (multilayer, fail); Sun 2019 (excluded)."
-round 11,map_AD,PMC/nature/mdpi decorated monolayer FET,"Commun. Mater. 2026 Cu doping (unreadable, pending); others excluded."
+round 11,map_AD,PMC/nature/mdpi decorated monolayer FET,"Commun. Mater. 2026 Cu doping (unreadable, not mapped); others excluded."
 round 11,map_AD,single-atom catalyst on 1L MoS2 basal plane,only known papers.
 round 11,map_AD,arXiv evaporated sub-monolayer metal on 1L MoS2 FET,"Schauble 2020, Panasci 2021 (excluded); contact papers (row 5)."
 round 11,map_AD,on-chip microdevice metal-decorated MoS2,EES Catal. 2023 review (no new data); its reference list gave no new open 1L paper.
@@ -198,12 +198,12 @@ round 11,map_AD,metal NPs on 1L MoS2 KPFM,"Kwon 2019, Song 2020, Markeev 2021, J
 round 11,map_AD,OSTI/NSF-PAR metal on MoS2,Harms 2025 (failed before); Bar-Ziv Au-MoS2 (failed before); TM-doped nanosheets (OSTI unreachable).
 round 11,map_AD,Huang 2013 single-layer MoS2 noble metal epitaxy (PMC),"not found on PMC; a monolayer HER review (PMC6433772) gave Huang 2013, Hai 2017, Shi 2015."
 round 11,map_AD,Qi 2019 SA Co on D-1T MoS2,read on PMC (fail).
-round 11,map_AD,arXiv Fe/Co/Pt on single-layer MoS2/Au(111) STS,Trishin 2021 Fe spin excitations (not opened: fetch budget gone).
-round 11,map_AD,ACS: decorated monolayer MoS2,ACS Catal. 2019 sonochemical TM atoms on 1L 1T-MoS2 (pending); others known or bulk.
-round 11,map_AE,Kumar 2021 ACS ANM grain size vs mobility,"Kumar V.K. 2021 (IISc eprint restricted; paywalled, pending). Others already mapped (van der Zande, Radisavljevic)."
+round 11,map_AD,arXiv Fe/Co/Pt on single-layer MoS2/Au(111) STS,Trishin 2021 Fe spin excitations (not opened: fetch limit gone).
+round 11,map_AD,ACS: decorated monolayer MoS2,ACS Catal. 2019 sonochemical TM atoms on 1L 1T-MoS2 (not mapped); others known or bulk.
+round 11,map_AE,Kumar 2021 ACS ANM grain size vs mobility,"Kumar V.K. 2021 (IISc eprint restricted; paywalled, not mapped). Others already mapped (van der Zande, Radisavljevic)."
 round 11,map_AE,arXiv MTB network transport MBE,"only mapped papers (van der Zande, Ly 2016, Du 2016)."
-round 11,map_AE,2H-1T on-chip microcell HER,"Liu B. 2025 and Sun 2019 (mapped), Huang 2020 (pending), Luo 2020 (mapped), Chaste arXiv 2011.11331 (fail)."
-round 11,map_AE,nanoporous monolayer HER in-plane edges,"Su 2018 (pending already), Zhu 2019, Zhou 2020, Li H. 2016 (mapped)."
+round 11,map_AE,2H-1T on-chip microcell HER,"Liu B. 2025 and Sun 2019 (mapped), Huang 2020 (not mapped), Luo 2020 (mapped), Chaste arXiv 2011.11331 (fail)."
+round 11,map_AE,nanoporous monolayer HER in-plane edges,"Su 2018 (not mapped already), Zhu 2019, Zhou 2020, Li H. 2016 (mapped)."
 round 11,map_AE,"1T' laser or H2 plasma patterning, sheet resistance","Papadopoulos 2018 and Sharma 2018 (mapped), Mine arXiv 1807.04914 and a Commun. Mater. 2020 laser-1T' paper (fail), Zhang H. 2021 (mapped)."
 round 11,map_AE,"MoS2 cracks or fractures, conductance or HER","Lee J.-Y. 2021 and Hasimoto 2024 (mapped), Kumral 2025 Nat. Commun. (point defects, outside this topic)."
 round 11,map_AE,GB preferential adsorption or gas sensing,"Wang S. 2018 (PASS, UCL repository), Liu L. 2021 Nat. Commun. (fail), Stavarache 2025 (fail), Kim S. 2020 (failed before)."
@@ -214,9 +214,9 @@ round 11,map_AE,multiprobe STM / potentiometry GB resistance MoS2,graphene paper
 round 11,map_AE,arXiv GB FET intra vs inter grain,"Sangwan papers (mapped), unrelated contact papers."
 round 11,map_AE,in-plane 2H/1T' heterophase c-AFM,"Tan 2024 RSC Adv. (fail), Stanford group page (not allowed)."
 round 11,map_AE,"S line vacancies, e-beam, in situ transport","Parkin 2016 (mapped), Pecchia arXiv 2608.04742 (calculated only)."
-round 11,map_AE,Ly 2014 observing GBs,paywalled (pending).
+round 11,map_AE,Ly 2014 observing GBs,paywalled (not mapped).
 round 11,map_AE,"MTB adsorption or HER, STM","MoSe2 only (Li J. 2021 Nanoscale, Joseph 2021 Nanoscale Adv.), out of scope."
-round 11,map_AE,"One Crossref check: Peng J. 2019 Adv. Mater. (pending, borderline).",
+round 11,map_AE,"One Crossref check: Peng J. 2019 Adv. Mater. (not mapped, borderline).",
 round 11,map_AF,"Nguyen ""Toward ferroelectric control of monolayer MoS2"" arXiv","Xiao 2017 PRL (accepted manuscript, pass); Nguyen 2015 (no open copy found)."
 round 11,map_AF,monolayer MoS2 periodically poled lithium niobate ...,same two; MoSe2/WSe2 ferroelectric papers (not MoS2).
 round 11,map_AF,Man 2016 Sci. Rep. hBN buffer,"read on PMC (fail, see below)."
@@ -232,13 +232,13 @@ round 11,map_AG,Protein on MoS2 FET without dielectric,"Lee J. 2014 Sci. Rep. (f
 round 11,map_AG,ssDNA on monolayer MoS2,"Yan 2017 RSC Adv. (review), Ali 2026 Nanoscale, Park H.-Y. 2016 Sci. Rep., Andleeb 2015 (failed before)."
 round 11,map_AG,Amine n-doping of monolayer MoS2,Yarali 2020 (mapped already).
 round 11,map_AG,Organic semiconductors on MoS2,"Bhatia 2026 arXiv, Le O.K. 2021 RSC Adv. (DFT)."
-round 11,map_AG,Dyes on monolayer MoS2,"Yu S.H. 2014 ACS Nano (paywalled, pending)."
+round 11,map_AG,Dyes on monolayer MoS2,"Yu S.H. 2014 ACS Nano (paywalled, not mapped)."
 round 11,map_AG,Metallocenes on MoS2,"Le T.N.N. 2024 JPCC (mapped), Guo R. WSe2 paper, a nanotube paper."
 round 11,map_AG,Amino acids / peptides on monolayer MoS2,"De-Eknamkul 2020 (mapped already), Seki thesis."
 round 11,map_AG,Hayamizu peptides,nothing new.
 round 11,map_AG,Gobbi 2018 Nat. Commun.,PMC (mapped).
 round 11,map_AG,Oleylamine doping (Lockhart de la Rosa 2016 APL),"imec record, file embargoed."
-round 11,map_AG,Dopamine / glucose / nucleotides on monolayer MoS2,three hits not read (budget).
+round 11,map_AG,Dopamine / glucose / nucleotides on monolayer MoS2,three hits not read (limit).
 round 11,map_AH,Jung 2019 Nanoscale Res. Lett. UV-ozone monolayer (lead),"Jung 2019 (PASS, borderline); Sarcan 2023 Nanomaterials (failed in round 9, not retried)."
 round 11,map_AH,monolayer MoS2 NH3 adsorption n-doping PL FET open access,"Cho 2015, Mouri 2013, Yue 2013 (all already mapped or calculated); Yang S. 2014 Sci. Rep. (Mo-doped ReSe2, fail)."
 round 11,map_AH,arXiv monolayer MoS2 transistor humidity,"vacuum gauge (not mapped in an earlier round), Han 2019, Mallik 2020, Rezende, Di Bartolomeo (all seen before)."
@@ -248,9 +248,9 @@ round 11,map_AH,monolayer MoS2 humidity water PL,"Hou C. 2021 (on waiting list, 
 round 11,map_AH,single-layer MoS2 H2S ... vacancy healing,"Zhu Y. 2023 (failed before), Yanase 2020 (fail), Bakhshikhah 2026 arXiv (PASS, borderline)."
 round 11,map_AH,monolayer MoS2 HER electrolyte pH cation microcell,"Lai 2019 Mater. Today Chem. (fail), Polyakov 2024 Mater. Today Nano (fail)."
 round 11,map_AH,Varghese 2015 water monolayer MoS2,no copy of Varghese found; Lee H. 2019 JPCC friction (fail); Cao 2022 IJMS (calculated only).
-round 11,map_AH,monolayer MoS2 gas sensing defect engineered NH3 NO2,"Prajapat 2025 Sci. Rep. (open, but nature.com refused; pending); reviews and DFT."
+round 11,map_AH,monolayer MoS2 gas sensing defect engineered NH3 NO2,"Prajapat 2025 Sci. Rep. (open, but nature.com refused; not mapped); reviews and DFT."
 round 11,map_AH,exact-title search for Prajapat 2025,"ASU repository record (metadata only); Yan W.-J. 2019 RSC Adv. (SnS2, fail)."
-round 11,map_AH,monolayer MoS2 PL in acid or salt solution,Li Z. 2021 (already mapped); arXiv 2009.11123 and a Kyoto ACS Omega 2019 PDF (could not read: fetch budget gone / repository link gave the home page).
+round 11,map_AH,monolayer MoS2 PL in acid or salt solution,Li Z. 2021 (already mapped); arXiv 2009.11123 and a Kyoto ACS Omega 2019 PDF (could not read: fetch limit gone / repository link gave the home page).
 round 5,map_A,monolayer MoS2 FET DNA adsorption doping conductance PL,"1 review (Yan 2017), no new primary paper"
 round 5,map_A,label-free MoS2 FET biosensor protein directly on channel,Lee J. 2014 (multilayer)
 round 5,map_A,monolayer MoS2 dopamine adsorption FET,none direct; led to Lei 2020
@@ -374,12 +374,12 @@ round 9,map_P,V/Fe/Mn/Co/Cr-doped monolayer MoS2 transport (arXiv),"Zou 2021 (ma
 round 9,map_P,doped monolayer MoS2 on-chip HER,"Yan 2025 AFM, Duan 2025 Rare Metals (both paywalled)."
 round 9,map_P,strain monolayer MoS2 transistor 2023-2025,"Chen Y. 2023, Zhang Y. 2024 ACS Nano (paywalled), Gao J. 2025 Nano Lett. (abstract not seen)."
 round 9,map_P,tensile strain MoS2 oxidation / reactivity,"Ren 2022 Nano Res. (paywalled), Park 2026 (DFT only)."
-round 9,map_Q,SECCM / SECM monolayer MoS2 S vacancies HER,"Deng X. 2025 CCL (mapped), Gu C. 2023 Small Methods (pending), Lunardon 2023 (MoSe2, fail)."
+round 9,map_Q,SECCM / SECM monolayer MoS2 S vacancies HER,"Deng X. 2025 CCL (mapped), Gu C. 2023 Small Methods (not mapped), Lunardon 2023 (MoSe2, fail)."
 round 9,map_Q,On-chip microcell 1T' / defects HER,"mostly already mapped or excluded (Zhu 2019, He 2020, Liu B. 2025, Xu 2022/2023); reviews only."
 round 9,map_Q,S-vacancy density vs mobility,"Majumder 2024 arXiv (natural only), Castillo 2023 (failed before), Chattopadhyay 2026 arXiv (mapped)."
 round 9,map_Q,Mirror twin boundary transport,Deng B. 2025 PRL (mapped).
 round 9,map_Q,Ion / plasma defects in FETs,"Sleziona 2023 (mapped), Daniel 2026 arXiv (mapped), Fekri 2024 (could not read), Pelella 2020 (fail), Fa 2024 arXiv (mapped)."
 round 9,map_Q,Oxygen substitution,"Cai 2024 arXiv (mapped), Sarcan 2023 (not mapped), Deb 2020 (not mapped)."
-round 9,map_Q,Grain boundaries with a measured property,"Krishnan 2024 JMCC (mapped), Chen M. 2025 ACS Nano (pending), Choi 2025 arXiv (fail)."
-round 9,map_Q,"Phase 1T / 1T' (transport, HER, gas) 2020-2026","Zhang T. 2022, Cheng Z. 2024, Huang J. 2020 (all paywalled, pending); Fa 2024 (1T under contacts, mapped). Many hits were reviews, MoTe2, powders or nanoflower composites."
+round 9,map_Q,Grain boundaries with a measured property,"Krishnan 2024 JMCC (mapped), Chen M. 2025 ACS Nano (not mapped), Choi 2025 arXiv (fail)."
+round 9,map_Q,"Phase 1T / 1T' (transport, HER, gas) 2020-2026","Zhang T. 2022, Cheng Z. 2024, Huang J. 2020 (all paywalled, not mapped); Fa 2024 (1T under contacts, mapped). Many hits were reviews, MoTe2, powders or nanoflower composites."
 round 9,map_Q,Antisites,"Ozden 2023 ACS Nano (proton irradiation; property measurement not seen, not listed); Xu 2023 already mapped."
