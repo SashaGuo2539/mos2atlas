@@ -1,5 +1,5 @@
 {
- "updated": "13 Dec 2026 (rounds 10 to 13: your 31 PDFs and 4 more open 2023 to 2026 papers added)",
+ "updated": "13 Dec 2026 (rounds 10 to 13: 31 PDFs supplied by the author and 4 more open 2023 to 2026 papers added)",
  "rows": [
   {
    "n": 1,
@@ -72,7 +72,7 @@
   },
   "3-conductivity": {
    "status": "conflict",
-   "text": "Point defects mostly lower transport: 25 to 8 cm²/Vs at 1% vacancies (Bertolazzi 2017); conductivity ~100× lower after H₂ plasma (Lee J.-Y. 2021). But vacancy-rich flakes from low growth pressure carry more electrons and higher mobility, 1.3 to over 8 cm²/Vs (Abidi 2023). Line defects can add conduction: a mirror twin boundary along the channel raises conductance 25–60% (van der Zande 2013), and Pt atom chains are metallic lines (Guo 2022, Shasha's). Grain boundaries across the channel cut mobility below 16 vs ~44 cm²/Vs (Ly 2016)."
+   "text": "Point defects mostly lower transport: 25 to 8 cm²/Vs at 1% vacancies (Bertolazzi 2017); conductivity ~100× lower after H₂ plasma (Lee J.-Y. 2021). But vacancy-rich flakes from low growth pressure carry more electrons and higher mobility, 1.3 to over 8 cm²/Vs (Abidi 2023). Line defects can add conduction: a mirror twin boundary along the channel raises conductance 25–60% (van der Zande 2013), and Pt atom chains are metallic lines (Guo 2022, the author's own paper). Grain boundaries across the channel cut mobility below 16 vs ~44 cm²/Vs (Ly 2016)."
   },
   "3-catalysis": {
    "status": "conflict",
@@ -155,7 +155,7 @@
    "a": "Yes: ~12.5% Ar-plasma vacancies reach −250 mV at 10 mA/cm² (Li H. 2016, Fig. 4a,b).",
    "b": "No: plasma vacancies are inactive, growth-made ones are active (Li G. 2016, Figs. S17–S19, not seen).",
    "kind": "Measurement against measurement",
-   "why": "Shasha's check (13 Dec): plasma power, gas and electrode contact may differ. Both used Ar; Li H. sees no Mo vacancies; Li G.'s settings are in its SI. Supports differ: Au against glassy carbon. New: ion-beam defects are active, but as amorphous S₂²⁻ (Florindo 2023); air fills vacancies with O over months (Peto 2018), a possible hidden difference.",
+   "why": "Checked by the author against the papers (13 Dec): plasma power, gas and electrode contact may differ. Both used Ar; Li H. sees no Mo vacancies; Li G.'s settings are in its SI. Supports differ: Au against glassy carbon. New: ion-beam defects are active, but as amorphous S₂²⁻ (Florindo 2023); air fills vacancies with O over months (Peto 2018), a possible hidden difference.",
    "new": false
   },
   {
@@ -203,7 +203,7 @@
    "cell": "3-conductivity",
    "title": "Do line defects help or hurt conduction?",
    "new": true,
-   "a": "A mirror twin boundary carries 1D metallic current (Deng B. 2025), and Shasha’s metal atom chains raise conductivity.",
+   "a": "A mirror twin boundary carries 1D metallic current (Deng B. 2025), and the author's metal atom chains raise conductivity (Guo 2022).",
    "b": "A grain boundary across a channel leaves dark current about the same and slows photoresponse (Krishnan 2024, one device each).",
    "kind": "Measurement against measurement",
    "why": "Different line defects: a straight mirror twin boundary is metallic, a tilt grain boundary is not. The single-device study cannot rule out device-to-device spread."
@@ -213,7 +213,7 @@
   {
    "cell": "1-adsorption",
    "title": "Strain → adsorption",
-   "text": "The clearest empty cell. Both neighbours are full: strain raises mobility (7 papers) and HER (4 papers + Shasha's). For binding, 14 searches found one indirect sensor paper (Guo 2019). Calculation predicts strain tunes NH₃, NO and NO₂ binding (Kou 2014). A second search round found only calculations. One weak hint: water on a stored monolayer comes with about 0.4% tensile strain (Song Y. 2022), but strain there is a result of adsorption, not a cause. Ren 2022 (your PDF) links an hBN cap, and the strain that comes with it, to faster oxidation, but strain changes along with other things there, so the cell stays open."
+   "text": "The clearest empty cell. Both neighbours are full: strain raises mobility (7 papers) and HER (4 papers + the author's own). For binding, 14 searches found one indirect sensor paper (Guo 2019). Calculation predicts strain tunes NH₃, NO and NO₂ binding (Kou 2014). A second search round found only calculations. One weak hint: water on a stored monolayer comes with about 0.4% tensile strain (Song Y. 2022), but strain there is a result of adsorption, not a cause. Ren 2022 (PDF supplied by the author) links an hBN cap, and the strain that comes with it, to faster oxidation, but strain changes along with other things there, so the cell stays open."
   },
   {
    "cell": "4-conductivity",
@@ -290,7 +290,7 @@
    "text": "Shown by masking edges (Xu 2022; Zhu 2019; Voiry 2016; Florindo 2023) or by local maps (Sun 2019; Takahashi 2020). Only argued in the film-electrode papers."
   }
  ],
- "hers_note": "Shasha's two atom-chain papers are now counted as line defects. Her nanobubble paper is still shown in its cell but not counted.",
+ "hers_note": "The author's two atom-chain papers are counted as line defects. The author's nanobubble paper is still shown in its cell but not counted.",
  "dropped": [
   {
    "ref": "Qi 2015, Nat. Commun.",
@@ -340,11 +340,11 @@
   "passed": 27
  },
  "round7": {
-  "searched": "15 of your PDFs",
+  "searched": "15 PDFs supplied by the author",
   "passed": 15
  },
  "round8": {
-  "searched": "7 more of your PDFs",
+  "searched": "7 more PDFs supplied by the author",
   "passed": 7
  },
  "round9": {
@@ -362,15 +362,15 @@
   "passed": 21
  },
  "round12": {
-  "searched": "16 of your PDFs",
+  "searched": "16 PDFs supplied by the author",
   "passed": 15
  },
  "round13": {
-  "searched": "10 of your PDFs",
+  "searched": "10 PDFs supplied by the author",
   "passed": 10
  },
  "round14": {
-  "searched": "10 more of your PDFs",
+  "searched": "10 more PDFs supplied by the author",
   "passed": 10
  },
  "round15": {
@@ -379,7 +379,7 @@
   "paywalled": 4
  },
  "round16": {
-  "searched": "12 more of your PDFs",
+  "searched": "12 more PDFs supplied by the author",
   "passed": 10
  },
  "version": 13,

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MoS₂ Structure → Property Atlas</title>
-<meta name="claude:search" content="A structure to property map of the MoS2 basal plane, built from experimental papers. Pick a structural change such as Pt single atoms, S vacancies, strain or the 1T phase and see each property it changes, which way, and how strong the evidence is. Below it sits an evidence grid. Rows are handles such as strain, dopants, S vacancies, 1T phase and molecules; columns are conductivity, catalytic activity and adsorption. Each cell opens its papers and their logic maps, with every link labelled measured, correlated, calculated or assumed. Conflicts, empty cells, filters and a method note sit below the grid, like a living systematic review.">
+<meta name="claude:search" content="A structure to property map of the MoS2 basal plane, built from experimental papers. Pick a structural change such as Pt single atoms, S vacancies, strain or the 1T phase and see each property it changes, which way, and how strong the evidence is. Below it sits an evidence grid. Rows are handles such as strain, dopants, S vacancies, 1T phase and molecules; columns are conductivity, catalytic activity and adsorption. Each cell opens its papers and their logic maps, with every link labelled measured, correlated, calculated or assumed. Conflicts, empty cells, filters and a method note sit below the grid, as a structured, living literature map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -335,9 +335,18 @@ details.prop.flash{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
     <li>Monolayer or few-layer MoS₂ only. No bulk powders, and no edge-dominated samples unless the basal plane is isolated.</li>
     <li>A paper enters only if it changes a handle on the basal plane and measures conductivity, catalytic activity or adsorption.</li>
     <li>Gas sensors count only when a handle is varied. Pure calculation papers are named, not mapped.</li>
-    <li>The same search terms were run for every handle, so a thin cell is a result, not a search artefact.</li>
     <li>Open full text was read directly. Paywalled papers were read from PDFs the site author supplied; their supplements were not seen.</li>
     <li>Second round: an adsorbed molecule now counts as the structural change when it sits directly on the basal plane and its dose or presence is varied. So gas sensors on monolayer or few-layer MoS₂ now pass. Molecules held by a receptor on a dielectric still fail.</li>
+   </ul>
+   <h3 style="margin-top:18px">Search protocol</h3>
+   <ul class="plain">
+    <li><b>Where:</b> a general web search engine, not Web of Science or Scopus. Each paper was then read at the publisher, PubMed Central, arXiv, OSTI or NSF-PAR. Every DOI was checked on Crossref or the publisher page.</li>
+    <li><b>Search terms:</b> each search paired a MoS₂ term (monolayer, few-layer, basal plane) with one structural change (for example strain, a dopant element, S vacancy, grain boundary, 1T phase, a molecule or gas, a substrate or gate) and one property term (conductivity, mobility or FET; HER or catalysis; adsorption or gas sensing). Searches were split by structure family and property. Later rounds targeted thin cells.</li>
+    <li><b>Search log:</b> all 384 logged searches and what each returned are in the search log (download below).</li>
+    <li><b>Years:</b> no year limit. The mapped papers span 2012 to 2026.</li>
+    <li><b>Full text:</b> 198 papers were read as open full text. 79 paywalled papers were read from PDFs supplied by the author, without their supplements. One of the author's own papers was mapped from its abstract. Paywalled papers without a PDF were not mapped.</li>
+    <li><b>Limits:</b> this is a structured search, not an exhaustive systematic review. Web search results change over time, so a thin cell means few papers were found, not that none exist.</li>
+    <li><b>Hand checks:</b> the author has checked 10 of the 278 papers against the full text. An agreement rate from a random sample is not yet reported.</li>
    </ul>
    <p class="small muted" id="round5"></p>
    <h3 style="margin-top:18px">Dropped at mapping</h3>
@@ -369,6 +378,7 @@ details.prop.flash{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
    <button type="button" data-dl="data/papers.csv" data-fn="mos2-atlas-papers.csv">Papers (CSV)</button>
    <button type="button" data-dl="data/effects.json" data-fn="mos2-atlas-links.json">Links (JSON)</button>
    <button type="button" data-dl="data/papers.json" data-fn="mos2-atlas-papers.json">Papers (JSON)</button>
+   <button type="button" data-dl="data/search_log.csv" data-fn="mos2-atlas-search-log.csv">Search log (CSV)</button>
   </div>
   <p class="small muted" id="dlmsg" aria-live="polite"></p>
   <div id="dlfall" hidden><textarea id="dltext" readonly rows="10" aria-label="File contents to copy"></textarea></div>
@@ -490,7 +500,7 @@ function drawGrid(){
     <span class="cl">${esc(c.name)}</span>
     <span class="ctop"><b>${ps.length}</b><span class="n">paper${ps.length==1?'':'s'}</span><span class="tag t-${esc(st)}">${esc(STAT[st]||st)}</span></span>
     <span>${esc(info.text||'')}</span>
-    ${info.hers?`<span class="hers">Also Shasha's own: ${esc(info.hers)}</span>`:''}
+    ${info.hers?`<span class="hers">Also the author's own: ${esc(info.hers)}</span>`:''}
     <span class="mix" aria-hidden="true">${mix}</span></button>`;
   }
  }
@@ -509,7 +519,7 @@ function paperBody(p,col,lab){
  const cells=p.cells.map(c=>`${G.rows[c.row-1].name} × ${G.columns.find(x=>x.key===c.column).name}`).join('; ');
  return `<div class="pbody">
   <p><b>${esc(p.title)}</b><br><span class="muted">${esc(p.authors_short)}, ${esc(p.journal)} ${esc(p.year)}.</span>
-  ${doi?` <a href="${esc(doi)}">DOI</a>`:''}${u&&!/^https:\/\/doi\.org\//.test(u)?` · <a href="${esc(u)}">${doi?'Open copy read':'Paper (preprint or open copy)'}</a>`:''}${(p.source==='supplied PDF'||p.source==='her PDF')?' · <span class="muted">read from a PDF Shasha supplied</span>':''}</p>
+  ${doi?` <a href="${esc(doi)}">DOI</a>`:''}${u&&!/^https:\/\/doi\.org\//.test(u)?` · <a href="${esc(u)}">${doi?'Open copy read':'Paper (preprint or open copy)'}</a>`:''}${(p.source==='supplied PDF'||p.source==='her PDF')?' · <span class="muted">read from a PDF supplied by the author</span>':''}</p>
   ${p.user_note?`<div class="note"><b>Hand check:</b> ${esc(p.user_note)}</div>`:''}
   <div class="line">${esc(p.main_line)}</div>
   <dl class="kv"><dt>Question</dt><dd>${esc(p.question)}</dd><dt>Handle</dt><dd>${esc(p.handles)}</dd><dt>Cells</dt><dd>${esc(cells)}</dd><dt>Sample</dt><dd>${esc(p.sample)}</dd><dt>Medium</dt><dd>${esc(p.medium)}</dd><dt>Scale</dt><dd>${esc(p.scale)}</dd><dt>Basal plane</dt><dd>${esc(p.isolation)}</dd></dl>
@@ -527,7 +537,7 @@ function drawDetail(k,scroll,keep){
  let h=`<div class="dhead"><h3>${esc(row.name)} × ${esc(col.name)}</h3><p>${esc(info.text||'')}</p>
   ${cf.map(x=>`<div class="alert"><b>Conflict: ${esc(x.title)}</b> ${esc(x.a)} <i>Against:</i> ${esc(x.b)}</div>`).join('')}
   ${gp.map(x=>`<div class="gapnote"><b>Gap: ${esc(x.title)}.</b> ${esc(x.text)}</div>`).join('')}
-  ${info.hers?`<p class="hers">Also Shasha's own paper: ${esc(info.hers)} (not counted).</p>`:''}
+  ${info.hers?`<p class="hers">Also the author's own paper: ${esc(info.hers)} (not counted).</p>`:''}
   <p class="small muted">${ps.length} paper${ps.length==1?'':'s'}${f.lab?`, with at least one ${esc(f.lab.toLowerCase())} link here`:''}. Open a paper for its logic map. Links for other columns are greyed.</p></div>
   <div class="plist">${ps.map(p=>`<details class="paper"><summary><span class="ptitle">${esc(p.first_author.split(' ')[0])} ${esc(p.year)} · ${esc(p.short_title)}</span><span class="pmeta">${esc(p.journal)} ${chips(p)}</span><span class="small">${esc(p.result)}</span></summary>${paperBody(p,c,f.lab)}</details>`).join('')||'<p class="muted">No paper matches these filters.</p>'}</div>`;
  $('#detail').innerHTML=h;
@@ -551,7 +561,7 @@ function drawStatic(){
  $('#xtable tbody').innerHTML=G.links.map(x=>`<tr><td>${esc(x.text)}</td><td>${esc(x.papers)}</td><td>${esc(x.label)}</td></tr>`).join('');
  $('#assume').innerHTML=G.assumptions.map(x=>`<li><b>${esc(x.title)}.</b> ${esc(x.text)}</li>`).join('');
  $('#dropped').innerHTML=G.dropped.map(x=>`<li><b>${esc(x.ref)}</b>: ${esc(x.why)}</li>`).join('');
- {const r=G.round5,q=G.round6;let t='';if(r)t+=`Second round: ${r.searched} checked, ${r.passed} passed. Most that failed were too thick, bound through a receptor, or not openly readable. `;if(q)t+=`Third round: ${q.searched} checked, ${q.passed} passed, for line defects, single atoms and vacancies, strain, phase and supports. Shasha’s two atom-chain papers were added too. `;if(G.round7)t+=`Fourth round: ${G.round7.searched} read, ${G.round7.passed} mapped. `;if(G.round8)t+=`Fifth round: ${G.round8.searched} read, ${G.round8.passed} mapped. `;if(G.round9)t+=`Sixth round: ${G.round9.searched} checked, ${G.round9.passed} open ones mapped, ${G.round9.paywalled} paywalled ones kept on a list to read later. `;if(G.round10)t+=`Seventh round: ${G.round10.searched} checked, ${G.round10.passed} open ones mapped, ${G.round10.paywalled} more kept on that list. `;if(G.round11)t+=`Eighth round: ${G.round11.searched} checked, ${G.round11.passed} open ones mapped. `;if(G.round12)t+=`Ninth round: ${G.round12.searched} read, ${G.round12.passed} mapped. `;if(G.round13)t+=`Tenth round: ${G.round13.searched} read, ${G.round13.passed} mapped. `;if(G.round14)t+=`Eleventh round: ${G.round14.searched} read, ${G.round14.passed} mapped. `;if(G.round15)t+=`Twelfth round: ${G.round15.searched} checked, ${G.round15.passed} open ones mapped, ${G.round15.paywalled} paywalled ones kept on that list. For molecules, the surface each molecule sits on is noted where the paper says it. `;if(G.round16)t+=`Thirteenth round: ${G.round16.searched} read, ${G.round16.passed} mapped. `;t+=`Papers added on 13 Dec 2026 carry a “new” mark.`;$('#round5').textContent=t;}
+ {const r=G.round5,q=G.round6;let t='';if(r)t+=`Second round: ${r.searched} checked, ${r.passed} passed. Most that failed were too thick, bound through a receptor, or not openly readable. `;if(q)t+=`Third round: ${q.searched} checked, ${q.passed} passed, for line defects, single atoms and vacancies, strain, phase and supports. The author's two atom-chain papers were added too. `;if(G.round7)t+=`Fourth round: ${G.round7.searched} read, ${G.round7.passed} mapped. `;if(G.round8)t+=`Fifth round: ${G.round8.searched} read, ${G.round8.passed} mapped. `;if(G.round9)t+=`Sixth round: ${G.round9.searched} checked, ${G.round9.passed} open ones mapped, ${G.round9.paywalled} paywalled ones kept on a list to read later. `;if(G.round10)t+=`Seventh round: ${G.round10.searched} checked, ${G.round10.passed} open ones mapped, ${G.round10.paywalled} more kept on that list. `;if(G.round11)t+=`Eighth round: ${G.round11.searched} checked, ${G.round11.passed} open ones mapped. `;if(G.round12)t+=`Ninth round: ${G.round12.searched} read, ${G.round12.passed} mapped. `;if(G.round13)t+=`Tenth round: ${G.round13.searched} read, ${G.round13.passed} mapped. `;if(G.round14)t+=`Eleventh round: ${G.round14.searched} read, ${G.round14.passed} mapped. `;if(G.round15)t+=`Twelfth round: ${G.round15.searched} checked, ${G.round15.passed} open ones mapped, ${G.round15.paywalled} paywalled ones kept on that list. For molecules, the surface each molecule sits on is noted where the paper says it. `;if(G.round16)t+=`Thirteenth round: ${G.round16.searched} read, ${G.round16.passed} mapped. `;t+=`Papers added on 13 Dec 2026 carry a “new” mark.`;$('#round5').textContent=t;}
  $('#labtable').innerHTML=LABS.map(L=>`<tr><td><span class="lab ${LCLS(L)}">${esc(L)}</span></td><td>${esc(LMEAN[L])}</td></tr>`).join('');
  $('#foot').innerHTML=`<p>MoS₂ Structure → Property Atlas · data updated ${esc(G.updated)} · ${P.length} papers.</p><p>Built by Shasha Guo (Cornell University). Papers were read and mapped with AI help, and every link is labelled by its evidence.</p><p>Paper maps were made with an AI model before publishing and are stored as plain data. No AI model runs on this site.</p>`;
 }
@@ -574,7 +584,7 @@ function drawTable(){
  const q=$('#q').value.trim().toLowerCase();
  const ps=P.filter(p=>!q||[p.first_author,p.title,p.short_title,p.handles,p.journal,String(p.year)].join(' ').toLowerCase().includes(q));
  $('#pcount').textContent=`${ps.length} of ${P.length} papers. Select a row to open its map.`;
- $('#ptable tbody').innerHTML=ps.map(p=>`<tr data-id="${esc(p.id)}" tabindex="0"><td><b>${esc(p.first_author)} ${esc(p.year)}</b><br><span class="small muted">${esc(p.journal)}</span></td><td>${esc(p.short_title)} ${p.checked?'<span class="chip ok">checked</span>':''}${p.round>=8?' <span class="chip new2">new</span>':''}${p.hers?' <span class="chip ok">Shasha’s</span>':''}${p.borderline?' <span class="chip warn">borderline</span>':''}${p.doi?` <a class="small" href="https://doi.org/${encodeURI(p.doi)}">DOI</a>`:(safeUrl(p.url_read)?` <a class="small" href="${esc(safeUrl(p.url_read))}">preprint</a>`:'')}</td><td class="small">${esc(p.cells.map(c=>G.rows[c.row-1].name+' × '+c.column).join('; '))}</td><td class="small">${esc(p.scale.split(/[;(]/)[0].trim())}</td></tr>`).join('');
+ $('#ptable tbody').innerHTML=ps.map(p=>`<tr data-id="${esc(p.id)}" tabindex="0"><td><b>${esc(p.first_author)} ${esc(p.year)}</b><br><span class="small muted">${esc(p.journal)}</span></td><td>${esc(p.short_title)} ${p.checked?'<span class="chip ok">checked</span>':''}${p.round>=8?' <span class="chip new2">new</span>':''}${p.hers?' <span class="chip ok">author’s paper</span>':''}${p.borderline?' <span class="chip warn">borderline</span>':''}${p.doi?` <a class="small" href="https://doi.org/${encodeURI(p.doi)}">DOI</a>`:(safeUrl(p.url_read)?` <a class="small" href="${esc(safeUrl(p.url_read))}">preprint</a>`:'')}</td><td class="small">${esc(p.cells.map(c=>G.rows[c.row-1].name+' × '+c.column).join('; '))}</td><td class="small">${esc(p.scale.split(/[;(]/)[0].trim())}</td></tr>`).join('');
 }
 function openPaper(id){
  const p=P.find(x=>x.id===id);if(!p)return;
